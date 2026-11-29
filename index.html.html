@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Tutor OS" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Tutor OS — Class 9 CBSE & Class 7 WBBSE</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --green: #16a34a;
+      --green-soft: #f0fdf4;
+      --yellow: #d97706;
+      --yellow-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #4f46e5);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-logo.c7 {
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .batch-switcher {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .batch-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .batch-btn.active-c9 {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25);
+    }
+    .batch-btn.active-c7 {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(13, 148, 136, 0.25);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .save-badge {
+      font-size: 11.5px;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid #bbf7d0;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-2); border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-teal:hover { background: #0f766e; border-color: #0f766e; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-danger { color: var(--red); border-color: #fecaca; background: var(--red-soft); }
+    .btn-danger:hover { background: #fee2e2; }
+
+    nav.tabs {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    body.mode-c7 .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    main {
+      max-width: 1220px;
+      margin: 20px auto 0;
+      padding: 0 18px;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .grid-5 { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 15.5px; font-weight: 700; }
+    .card-sub { font-size: 12.5px; color: var(--muted); }
+
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 25px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-teal { background: var(--teal-soft); color: var(--teal); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-yellow { background: var(--yellow-soft); color: var(--yellow); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    body.mode-c7 .pill.active {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--primary);
+    }
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      cursor: pointer;
+    }
+    .check-row:hover { background: var(--surface-2); }
+    .check-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    body.mode-c7 .check-row input[type="checkbox"] {
+      accent-color: var(--teal);
+    }
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .chapter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .watch-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 12.5px;
+      color: #334155;
+      margin: 10px 0 12px;
+    }
+    body.mode-c7 .watch-box {
+      border-left-color: var(--teal);
+    }
+
+    .drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    .table-wrap { overflow-x: auto; }
+
+    .timer-display {
+      font-size: 42px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      margin: 8px 0;
+    }
+
+    .phase-chip {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .phase-chip.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    body.mode-c7 .phase-chip.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 13px;
+      margin-bottom: 6px;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { background: var(--surface-2); }
+    .option-btn.correct { background: var(--green-soft); border-color: var(--green); color: #14532d; font-weight: 600; }
+    .option-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #7f1d1d; }
+
+    .fee-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fee-paid { background: var(--green-soft); color: var(--green); border-color: #86efac; }
+    .fee-unpaid { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+
+    .subj-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+    .mb-12 { margin-bottom: 12px; }
+    .flex-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .space-between { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo">GM</div>
+        <div>
+          <h1 id="brandTitle">Ganita Manjari Tutor OS</h1>
+          <p id="brandSub">Class 9 CBSE Maths • Sat & Sun (2 hrs each)</p>
+        </div>
+      </div>
+
+      <div class="batch-switcher">
+        <button class="batch-btn active-c9" id="btnBatchC9" onclick="switchBatch('c9')">Class 9 CBSE (2d × 2h)</button>
+        <button class="batch-btn" id="btnBatchC7" onclick="switchBatch('c7')">Class 7 WBBSE (3d × 2h)</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-sm btn-primary" id="installBtn" style="display:none;" onclick="installPWA()">Install App</button>
+        <span class="save-badge" id="saveStatus">Auto-Saved</span>
+        <button class="btn btn-sm" onclick="exportData()">Export</button>
+        <label class="btn btn-sm" style="cursor:pointer;">
+          Import
+          <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)" />
+        </label>
+        <button class="btn btn-sm btn-danger" onclick="resetAllData()">Reset</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabNav"></nav>
+  </header>
+
+  <main id="appMain"></main>
+
+  <script>
+    // Uses the exact same storage key so all existing Class 9 progress is preserved seamlessly
+    const STORAGE_KEY = "ganita_manjari_tutor_os_v2_2days";
+
+    // ==================== CLASS 9 CBSE DATA ====================
+    const CHAPTER_META = [
+      { id: 1, part: "Part I", title: "Orienting Yourself: The Use of Coordinates", prepMonth: "Dec", teachMonth: "Apr", exemplar: false, pillars: ["geometry", "algebra"], watch: "Cartesian plane, distance & midpoint formulas. Quick early confidence builder." },
+      { id: 2, part: "Part I", title: "Introduction to Linear Polynomials", prepMonth: "Dec", teachMonth: "Apr", exemplar: false, pillars: ["algebra"], watch: "Degree, linear growth/decay, slope & y-intercept. Connect directly to Ch 1 graphs." },
+      { id: 3, part: "Part I", title: "The World of Numbers", prepMonth: "Dec", teachMonth: "May", exemplar: false, pillars: ["numbers"], watch: "Irrationality proofs of √2 and √3 require clean CBSE contradiction steps." },
+      { id: 4, part: "Part I", title: "Exploring Algebraic Identities", prepMonth: "Dec", teachMonth: "May", exemplar: true, pillars: ["algebra"], watch: "Geometric models of identities, quadratic factorisation & rational expressions. Drill heavily." },
+      { id: 5, part: "Part I", title: "I'm Up and Down, and Round and Round (Circles)", prepMonth: "Jan", teachMonth: "Nov", exemplar: true, pillars: ["geometry"], watch: "Chords, subtended angles, cyclic quadrilaterals. Enforce Given → To Prove → Proof format." },
+      { id: 6, part: "Part I", title: "Measuring Space: Perimeter and Area", prepMonth: "Jan", teachMonth: "Aug", exemplar: false, pillars: ["mensuration"], watch: "Heron's formula, Brahmagupta's formula, circles & sectors. Watch out for unit conversions." },
+      { id: 7, part: "Part I", title: "The Mathematics of Maybe: Probability", prepMonth: "Jan", teachMonth: "Nov", exemplar: false, pillars: ["data"], watch: "Empirical vs theoretical probability, tree diagrams. High-scoring breather chapter." },
+      { id: 8, part: "Part I", title: "Predicting What Comes Next: Sequences", prepMonth: "Jan", teachMonth: "Oct", exemplar: true, pillars: ["numbers", "algebra"], watch: "AP & GP (newly added to Class 9). Pre-solve every word problem before class." },
+      { id: 9, part: "Part II", title: "Propositions and their Converses", prepMonth: "Feb", teachMonth: "Jun", exemplar: false, pillars: ["geometry"], watch: "Logical statements, converses, proofs & counterexamples. Sets up all geometry proofs." },
+      { id: 10, part: "Part II", title: "How Quantities Combine: Understanding Data", prepMonth: "Feb", teachMonth: "Aug", exemplar: false, pillars: ["data"], watch: "Weighted mean, mixtures & stacked bar charts. Check calculation accuracy." },
+      { id: 11, part: "Part II", title: "The World of Algorithms", prepMonth: "Feb", teachMonth: "Jul", exemplar: false, pillars: ["numbers", "data"], watch: "Divisors, prime testing & Euclid's subtraction algorithm for GCD/HCF." },
+      { id: 12, part: "Part II", title: "Quadrilaterals", prepMonth: "Feb", teachMonth: "Jul", exemplar: true, pillars: ["geometry"], watch: "Parallelogram properties, Midpoint Theorem, medians & centroids. Do not rush proofs." },
+      { id: 13, part: "Part II", title: "Two Variables, One Line", prepMonth: "Mar", teachMonth: "Oct", exemplar: true, pillars: ["algebra", "geometry"], watch: "Pairs of linear equations (substitution, elimination, consistency ratios a1/a2, b1/b2, c1/c2)." },
+      { id: 14, part: "Part II", title: "Math of Space: Surface Area and Volume", prepMonth: "Mar", teachMonth: "Dec", exemplar: false, pillars: ["mensuration"], watch: "Cones, spheres, hemispheres, pyramids. Pure formula recall + arithmetic discipline." }
+    ];
+
+    const PREP_STEPS = [
+      "Read chapter text & in-text puzzles",
+      "Solved all exercises by hand in Master Notebook",
+      "Color-coded Yellow & Red tricky questions",
+      "Practiced CBSE proof / step-marking format",
+      "Reviewed Exemplar / extra twist questions"
+    ];
+
+    const LAUNCH_CHECKLIST = [
+      "Download Ganita Manjari Part I & Part II PDFs (or buy physical copies)",
+      "Buy dedicated thick register for your Master Notebook",
+      "Confirm Sat & Sun morning (2 hrs each) schedule & fee with parents",
+      "Complete Chapters 1–14 self-prep by mid-March",
+      "Blind re-solve all Red-Tag questions in late March",
+      "Send late-February / early-March start-date confirmation message"
+    ];
+
+    const PILLARS = [
+      {
+        id: "numbers", name: "Number Fluency & Exponents", chapters: "Ch 3, Ch 8, Ch 11",
+        skills: "Integer sign rules, unlike fractions, squares/roots up to 20, laws of exponents.",
+        questions: [
+          { id: "n1", prompt: "Evaluate: -7 - (-4) + (-2)", options: ["-5", "-13", "-1", "5"], correct: 0, exp: "Subtracting a negative adds it: -7 + 4 - 2 = -5." },
+          { id: "n2", prompt: "Simplify: (2³ × 2⁻⁵) ÷ 2⁻⁴", options: ["2² (4)", "2⁻⁶", "2⁶ (64)", "2⁻²"], correct: 0, exp: "Numerator: 3 + (-5) = -2. Divide: -2 - (-4) = 2 → 2² = 4." }
+        ]
+      },
+      {
+        id: "algebra", name: "Core Algebra", chapters: "Ch 2, Ch 4, Ch 13",
+        skills: "Opening negative brackets, 1-variable equations, basic identities (a±b)² and a²-b².",
+        questions: [
+          { id: "a1", prompt: "Expand and simplify: 5x - 2(3x - 4)", options: ["-x + 8", "-x - 8", "11x - 8", "-x - 4"], correct: 0, exp: "Distribute -2 across both terms: 5x - 6x + 8 = -x + 8." },
+          { id: "a2", prompt: "Factorise: 49x² - 16", options: ["(7x - 4)(7x + 4)", "(7x - 4)²", "(49x - 16)(x + 1)", "(7x + 4)²"], correct: 0, exp: "Difference of squares: a² - b² = (a - b)(a + b)." }
+        ]
+      },
+      {
+        id: "geometry", name: "Essential Geometry", chapters: "Ch 1, Ch 5, Ch 9, Ch 12",
+        skills: "Parallel lines & transversals, triangle angle sum, Pythagoras Theorem, congruence.",
+        questions: [
+          { id: "g1", prompt: "A right triangle has legs 6 cm and 8 cm. What is its hypotenuse?", options: ["10 cm", "14 cm", "12 cm", "100 cm"], correct: 0, exp: "√(6² + 8²) = √(36 + 64) = √100 = 10 cm." },
+          { id: "g2", prompt: "Two parallel lines are cut by a transversal. One co-interior angle is 65°. The other is:", options: ["115°", "65°", "25°", "90°"], correct: 0, exp: "Co-interior angles are supplementary: 180° - 65° = 115°." }
+        ]
+      },
+      {
+        id: "mensuration", name: "Mensuration & Units", chapters: "Ch 6, Ch 14",
+        skills: "2D area formulas, circle circumference/area, squared & cubed unit conversions.",
+        questions: [
+          { id: "m1", prompt: "How many cm² are in 1 m²?", options: ["10,000 cm²", "100 cm²", "1,000 cm²", "1,000,000 cm²"], correct: 0, exp: "1 m = 100 cm, so 1 m² = 100 × 100 = 10,000 cm²." },
+          { id: "m2", prompt: "Area of a triangle with base 12 cm and height 7 cm:", options: ["42 cm²", "84 cm²", "19 cm²", "38 cm²"], correct: 0, exp: "Area = ½ × base × height = ½ × 12 × 7 = 42 cm²." }
+        ]
+      },
+      {
+        id: "data", name: "Data, Ratios & Divisibility", chapters: "Ch 7, Ch 10, Ch 11",
+        skills: "Arithmetic mean, fractions/ratios/percentages, HCF/LCM, prime factorisation.",
+        questions: [
+          { id: "d1", prompt: "The mean of 5 numbers is 14. What is their sum?", options: ["70", "19", "2.8", "65"], correct: 0, exp: "Sum = Mean × Count = 14 × 5 = 70." },
+          { id: "d2", prompt: "What is the HCF (GCD) of 36 and 48?", options: ["12", "6", "144", "24"], correct: 0, exp: "36 = 2² × 3² and 48 = 2⁴ × 3, so HCF = 2² × 3 = 12." }
+        ]
+      }
+    ];
+
+    const TEACH_MONTHS = ["Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb"];
+    const FEE_MONTHS_C9 = ["Apr 2027", "May 2027", "Jun 2027", "Jul 2027", "Aug 2027", "Sep 2027", "Oct 2027", "Nov 2027", "Dec 2027", "Jan 2028", "Feb 2028", "Mar 2028"];
+
+    // ==================== CLASS 7 WBBSE DATA (ENGLISH MEDIUM) ====================
+    const C7_FEE_MONTHS = ["Jan 2027", "Feb 2027", "Mar 2027", "Apr 2027", "May 2027", "Jun 2027", "Jul 2027", "Aug 2027", "Sep 2027", "Oct 2027", "Nov 2027", "Dec 2027"];
+
+    const C7_DEFAULT_CHAPTERS = [
+      // Maths (Ganit Prabha)
+      { id: "m1", subject: "Maths", title: "Revision of Old Lessons", summative: "1st Summative", status: "Not Started" },
+      { id: "m2", subject: "Maths", title: "Ratio & Proportion", summative: "1st Summative", status: "Not Started" },
+      { id: "m3", subject: "Maths", title: "Integers (Add, Sub, Multiply, Divide)", summative: "1st Summative", status: "Not Started" },
+      { id: "m4", subject: "Maths", title: "Concept of Index (Exponents)", summative: "1st Summative", status: "Not Started" },
+      { id: "m5", subject: "Maths", title: "Algebraic Operations", summative: "1st Summative", status: "Not Started" },
+      { id: "m6", subject: "Maths", title: "Drawing Angles with Compass", summative: "1st Summative", status: "Not Started" },
+      { id: "m7", subject: "Maths", title: "Approximation of Values", summative: "2nd Summative", status: "Not Started" },
+      { id: "m8", subject: "Maths", title: "Square Root of Fractions", summative: "2nd Summative", status: "Not Started" },
+      { id: "m9", subject: "Maths", title: "Algebraic Formulae & Identities", summative: "2nd Summative", status: "Not Started" },
+      { id: "m10", subject: "Maths", title: "Factorisation", summative: "2nd Summative", status: "Not Started" },
+      { id: "m11", subject: "Maths", title: "Time and Distance", summative: "2nd Summative", status: "Not Started" },
+      { id: "m12", subject: "Maths", title: "Triangles: Properties & Construction", summative: "2nd Summative", status: "Not Started" },
+      { id: "m13", subject: "Maths", title: "Formation & Solution of Equations", summative: "3rd Summative", status: "Not Started" },
+      { id: "m14", subject: "Maths", title: "Area of Rectangles & Squares", summative: "3rd Summative", status: "Not Started" },
+      { id: "m15", subject: "Maths", title: "Concept of Congruency", summative: "3rd Summative", status: "Not Started" },
+      { id: "m16", subject: "Maths", title: "Parallel Lines & Transversal", summative: "3rd Summative", status: "Not Started" },
+      { id: "m17", subject: "Maths", title: "Quadrilaterals: Types & Construction", summative: "3rd Summative", status: "Not Started" },
+      { id: "m18", subject: "Maths", title: "Double Bar Graph & Symmetry", summative: "3rd Summative", status: "Not Started" },
+
+      // Science (Paribesh O Bigyan)
+      { id: "s1", subject: "Science", title: "Ch 1: Physical Environment (Heat, Light, Magnet, Electricity, Eco-Energy)", summative: "1st Summative", status: "Not Started" },
+      { id: "s2", subject: "Science", title: "Ch 2: Time and Motion", summative: "1st Summative", status: "Not Started" },
+      { id: "s3", subject: "Science", title: "Ch 3: Atom, Molecule & Chemical Reaction", summative: "1st Summative", status: "Not Started" },
+      { id: "s4", subject: "Science", title: "Ch 4: Role of Substances in Environment", summative: "2nd Summative", status: "Not Started" },
+      { id: "s5", subject: "Science", title: "Ch 5: Human Food", summative: "2nd Summative", status: "Not Started" },
+      { id: "s6", subject: "Science", title: "Ch 6: Morphological Diversity & Living Components", summative: "2nd Summative", status: "Not Started" },
+      { id: "s7", subject: "Science", title: "Ch 7: Crisis of Environment, Plants & Conservation", summative: "3rd Summative", status: "Not Started" },
+      { id: "s8", subject: "Science", title: "Ch 8: Environment and Public Health", summative: "3rd Summative", status: "Not Started" },
+
+      // Geography (Amader Prithibi)
+      { id: "g1", subject: "Geography", title: "Ch 1: Earth's Revolution", summative: "1st Summative", status: "Not Started" },
+      { id: "g2", subject: "Geography", title: "Ch 2: Location of a Place on Earth's Surface", summative: "1st Summative", status: "Not Started" },
+      { id: "g3", subject: "Geography", title: "Ch 3: Air Pressure", summative: "1st Summative", status: "Not Started" },
+      { id: "g4", subject: "Geography", title: "Ch 9: Continent of Asia", summative: "1st Summative", status: "Not Started" },
+      { id: "g5", subject: "Geography", title: "Ch 4: Landforms", summative: "2nd Summative", status: "Not Started" },
+      { id: "g6", subject: "Geography", title: "Ch 5: River", summative: "2nd Summative", status: "Not Started" },
+      { id: "g7", subject: "Geography", title: "Ch 6: Rock and Soil", summative: "2nd Summative", status: "Not Started" },
+      { id: "g8", subject: "Geography", title: "Ch 7: Water Pollution", summative: "2nd Summative", status: "Not Started" },
+      { id: "g9", subject: "Geography", title: "Ch 10: Continent of Africa", summative: "2nd Summative", status: "Not Started" },
+      { id: "g10", subject: "Geography", title: "Ch 8: Soil Pollution", summative: "3rd Summative", status: "Not Started" },
+      { id: "g11", subject: "Geography", title: "Ch 11: Continent of Europe", summative: "3rd Summative", status: "Not Started" },
+
+      // Other Subjects starter
+      { id: "o1", subject: "Other", title: "History: Ideas of History & Early Medieval India", summative: "1st Summative", status: "Not Started" },
+      { id: "o2", subject: "Other", title: "English (Blossoms): Grammar & Writing Practice", summative: "1st Summative", status: "Not Started" }
+    ];
+
+    function createDefaultC7() {
+      const fees = {};
+      C7_FEE_MONTHS.forEach(m => { fees[m] = false; });
+      return {
+        student: { name: "Class 7 Student", school: "WBBSE (English Medium)", notes: "" },
+        weeklyRhythm: [false, false, false], // Day 1 Maths, Day 2 Science+Maths, Day 3 Geo/Other+Test
+        chapters: JSON.parse(JSON.stringify(C7_DEFAULT_CHAPTERS)),
+        sessions: [], // { id, date, slot, subjects: [], hwStatus, notes }
+        tests: [], // { id, name, date, subject, summative, max, score }
+        parkingLot: [], // { id, subject, question, resolved }
+        logistics: {
+          daysPerWeek: "3 days/week (e.g., Mon, Wed, Fri)",
+          duration: "2 hours per class",
+          mode: "Offline / Home Tuition",
+          feePerMonth: 1500,
+          dueDate: "5th of every month",
+          board: "WBBSE (English Medium)"
+        },
+        fees
+      };
+    }
+
+    function createDefaultState() {
+      const chapters = {};
+      CHAPTER_META.forEach(c => {
+        chapters[c.id] = {
+          steps: [false, false, false, false, false],
+          confidence: "none",
+          teachMonth: c.teachMonth,
+          teachStatus: "Not Started",
+          tags: []
+        };
+      });
+
+      const fees = {};
+      FEE_MONTHS_C9.forEach(m => { fees[m] = { s1: false, s2: false }; });
+
+      return {
+        launch: LAUNCH_CHECKLIST.map(() => false),
+        chapters,
+        weeklyRhythm: [false, false, false],
+        students: {
+          s1: { name: "Student 1", school: "CBSE Class 9", notes: "" },
+          s2: { name: "Student 2", school: "CBSE Class 9", notes: "" }
+        },
+        diagnostic: { s1: {}, s2: {} },
+        tests: [],
+        attendance: [],
+        parkingLot: [],
+        logistics: {
+          daysPerWeek: "Sat & Sun Mornings (2 days/week)",
+          duration: "2 hours per class",
+          mode: "Offline / Home Tuition",
+          feePerStudent: 1500,
+          dueDate: "5th of every month",
+          startMonth: "April 2027"
+        },
+        fees,
+        c7: createDefaultC7()
+      };
+    }
+
+    let state = loadState();
+    let ui = {
+      batch: "c9", // "c9" | "c7"
+      tabC9: "dashboard",
+      tabC7: "c7_overview",
+      prepFilter: "All",
+      prepSubView: "chapters",
+      openDrawers: {},
+      diagStudent: "s1",
+      classroomChapter: 1,
+      classModeC9: "sat", // sat | sun
+      c7SubjFilter: "All",
+      c7SumFilter: "All",
+      classModeC7: "day1" // day1 | day2 | day3
+    };
+
+    // ==================== TIMERS (ALL 120-MIN / 2-HOUR CLASSES) ====================
+    let ritualTimer = { seconds: 20 * 60, running: false, interval: null };
+
+    const classPhasesC9 = {
+      sat: [
+        { name: "Concept + 1 Worked Example", mins: 25 },
+        { name: "Guided Student Solving (Pen in Their Hands)", mins: 80 },
+        { name: "Homework Assignment (8–10 Qs) & Wrap-Up", mins: 15 }
+      ],
+      sun: [
+        { name: "Homework Check & Doubt Clearing", mins: 20 },
+        { name: "New Concept / Guided Practice", mins: 65 },
+        { name: "Weekly 20-Mark Mini-Test", mins: 30 },
+        { name: "Quick Review & Next-Week Plan", mins: 5 }
+      ]
+    };
+    let liveTimerC9 = { phaseIdx: 0, seconds: 25 * 60, running: false, interval: null };
+
+    const classPhasesC7 = {
+      day1: [
+        { name: "Recap & Previous Homework Check", mins: 15 },
+        { name: "Maths (Ganit Prabha) Concept + Examples", mins: 35 },
+        { name: "Guided Maths Problem Solving", mins: 55 },
+        { name: "Assign Practice & Wrap-Up", mins: 15 }
+      ],
+      day2: [
+        { name: "Quick Maths Homework Check", mins: 20 },
+        { name: "Science (Paribesh O Bigyan) Concept & Diagrams", mins: 40 },
+        { name: "Textbook Q&A & Answer Writing Practice", mins: 45 },
+        { name: "Oral Recap & Next-Class Target", mins: 15 }
+      ],
+      day3: [
+        { name: "Doubt Clearing (Maths / Science)", mins: 15 },
+        { name: "Geography (Amader Prithibi) / Other Subject", mins: 55 },
+        { name: "Weekly 20-Mark Written Test", mins: 40 },
+        { name: "Paper Check & Feedback", mins: 10 }
+      ]
+    };
+    let liveTimerC7 = { phaseIdx: 0, seconds: 15 * 60, running: false, interval: null };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const def = createDefaultState();
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
+        const merged = Object.assign(def, parsed);
+        // Ensure nested c7 exists for users upgrading from v2
+        if (!merged.c7) merged.c7 = createDefaultC7();
+        else {
+          const defC7 = createDefaultC7();
+          merged.c7 = Object.assign(defC7, merged.c7);
+          if (!merged.c7.chapters || !Array.isArray(merged.c7.chapters)) merged.c7.chapters = defC7.chapters;
+          if (!merged.c7.fees) merged.c7.fees = defC7.fees;
+          if (!merged.c7.logistics) merged.c7.logistics = defC7.logistics;
+          if (!merged.c7.student) merged.c7.student = defC7.student;
+        }
+        // Upgrade old 1.5h / generic text if user never edited it
+        if (merged.logistics && merged.logistics.duration === "1.5 hours per class") {
+          merged.logistics.duration = "2 hours per class";
+        }
+        if (merged.logistics && merged.logistics.daysPerWeek === "2 days/week (e.g., Tue & Fri)") {
+          merged.logistics.daysPerWeek = "Sat & Sun Mornings (2 days/week)";
+        }
+        return merged;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const badge = document.getElementById("saveStatus");
+      if (badge) {
+        badge.textContent = "Saved " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // ==================== BATCH & TAB NAVIGATION ====================
+    const C9_TABS = [
+      { id: "dashboard", label: "Dashboard" },
+      { id: "prep", label: "My Prep (14 Ch)" },
+      { id: "calendar", label: "Year Calendar" },
+      { id: "diagnostic", label: "Basics & Diagnostic" },
+      { id: "students", label: "Students & Scores" },
+      { id: "classroom", label: "Class Room (2h)" },
+      { id: "logistics", label: "Logistics & Fees" }
+    ];
+
+    const C7_TABS = [
+      { id: "c7_overview", label: "Overview" },
+      { id: "c7_syllabus", label: "Syllabus (3-Summative)" },
+      { id: "c7_sessions", label: "Sessions & Tests" },
+      { id: "c7_classroom", label: "Class Room (2h)" },
+      { id: "c7_fees", label: "Fees & Combined Income" }
+    ];
+
+    function switchBatch(batch) {
+      ui.batch = batch;
+      document.body.classList.toggle("mode-c7", batch === "c7");
+      document.getElementById("btnBatchC9").className = "batch-btn " + (batch === "c9" ? "active-c9" : "");
+      document.getElementById("btnBatchC7").className = "batch-btn " + (batch === "c7" ? "active-c7" : "");
+
+      const logo = document.getElementById("brandLogo");
+      const title = document.getElementById("brandTitle");
+      const sub = document.getElementById("brandSub");
+
+      if (batch === "c9") {
+        logo.className = "brand-logo";
+        logo.textContent = "GM";
+        title.textContent = "Ganita Manjari Tutor OS";
+        sub.textContent = "Class 9 CBSE Maths • Sat & Sun (2 hrs each)";
+      } else {
+        logo.className = "brand-logo c7";
+        logo.textContent = "C7";
+        title.textContent = "Class 7 WBBSE Tutor OS";
+        sub.textContent = "English Medium • Maths, Science, Geo • 3 Days/Wk (2 hrs)";
+      }
+      renderTabs();
+      renderApp();
+    }
+
+    function renderTabs() {
+      const nav = document.getElementById("tabNav");
+      const list = ui.batch === "c9" ? C9_TABS : C7_TABS;
+      const activeId = ui.batch === "c9" ? ui.tabC9 : ui.tabC7;
+      nav.innerHTML = list.map(t => `
+        <button class="tab-btn ${t.id === activeId ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.label}</button>
+      `).join("");
+    }
+
+    function switchTab(tabId) {
+      if (ui.batch === "c9") ui.tabC9 = tabId;
+      else ui.tabC7 = tabId;
+      renderTabs();
+      renderApp();
+    }
+
+    // ==================== STATS HELPERS ====================
+    function getC9Stats() {
+      let totalSteps = CHAPTER_META.length * PREP_STEPS.length;
+      let doneSteps = 0, readyChapters = 0, unresolvedReds = 0, taughtChapters = 0;
+
+      CHAPTER_META.forEach(c => {
+        const ch = state.chapters[c.id];
+        doneSteps += ch.steps.filter(Boolean).length;
+        if (ch.confidence === "green") readyChapters++;
+        if (ch.teachStatus === "Taught" || ch.teachStatus === "Revised") taughtChapters++;
+        unresolvedReds += ch.tags.filter(t => t.level === "red" && !t.resolved).length;
+      });
+
+      let avgScore = null;
+      if (state.tests.length > 0) {
+        let pctSum = 0, count = 0;
+        state.tests.forEach(t => {
+          if (t.max > 0) {
+            if (t.s1 !== "" && t.s1 !== null) { pctSum += (Number(t.s1) / Number(t.max)) * 100; count++; }
+            if (t.s2 !== "" && t.s2 !== null) { pctSum += (Number(t.s2) / Number(t.max)) * 100; count++; }
+          }
+        });
+        if (count > 0) avgScore = Math.round(pctSum / count);
+      }
+
+      let paidSlots = 0;
+      FEE_MONTHS_C9.forEach(m => {
+        if (state.fees[m]?.s1) paidSlots++;
+        if (state.fees[m]?.s2) paidSlots++;
+      });
+      const feeRate = Number(state.logistics.feePerStudent) || 0;
+      const totalCollected = paidSlots * feeRate;
+      const monthlyExpected = feeRate * 2;
+
+      return {
+        prepPct: Math.round((doneSteps / totalSteps) * 100),
+        doneSteps, totalSteps, readyChapters, unresolvedReds, taughtChapters, avgScore, paidSlots, totalCollected, monthlyExpected
+      };
+    }
+
+    function getC7Stats() {
+      const c7 = state.c7;
+      const totalCh = c7.chapters.length;
+      const taughtCh = c7.chapters.filter(c => c.status === "Taught" || c.status === "Revised").length;
+      let avgScore = null;
+      if (c7.tests.length > 0) {
+        let sum = 0, cnt = 0;
+        c7.tests.forEach(t => {
+          if (t.max > 0) { sum += (Number(t.score) / Number(t.max)) * 100; cnt++; }
+        });
+        if (cnt > 0) avgScore = Math.round(sum / cnt);
+      }
+      let paidMonths = 0;
+      C7_FEE_MONTHS.forEach(m => { if (c7.fees[m]) paidMonths++; });
+      const rate = Number(c7.logistics.feePerMonth) || 0;
+      return {
+        totalCh, taughtCh,
+        pct: totalCh ? Math.round((taughtCh / totalCh) * 100) : 0,
+        avgScore, paidMonths,
+        totalCollected: paidMonths * rate,
+        monthlyExpected: rate
+      };
+    }
+
+    function getStudentPillarStatus(studentKey, pillarId) {
+      const pillar = PILLARS.find(p => p.id === pillarId);
+      const ans = state.diagnostic[studentKey] || {};
+      let answered = 0, correct = 0;
+      pillar.questions.forEach(q => {
+        if (ans[q.id] !== undefined) {
+          answered++;
+          if (ans[q.id] === q.correct) correct++;
+        }
+      });
+      if (answered === 0) return { label: "Untested", cls: "badge-gray", gap: false };
+      if (correct === pillar.questions.length) return { label: "Ready", cls: "badge-green", gap: false };
+      return { label: `Gap (${correct}/${pillar.questions.length})`, cls: "badge-red", gap: true };
+    }
+
+    // ==================== RENDER: CLASS 9 VIEWS ====================
+    function renderDashboard() {
+      const s = getC9Stats();
+      const s7 = getC7Stats();
+      const combinedCollected = s.totalCollected + s7.totalCollected;
+      return `
+        <div class="grid grid-5">
+          <div class="card">
+            <div class="kpi-label">Self-Prep Progress</div>
+            <div class="kpi-value">${s.prepPct}%</div>
+            <div class="kpi-note">${s.doneSteps}/${s.totalSteps} tasks • ${s.readyChapters}/14 Green</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${s.prepPct}%"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Unresolved Red-Tags</div>
+            <div class="kpi-value" style="color:${s.unresolvedReds > 0 ? 'var(--red)' : 'var(--green)'}">${s.unresolvedReds}</div>
+            <div class="kpi-note">Re-solve blind in late March</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Syllabus Taught</div>
+            <div class="kpi-value">${s.taughtChapters} / 14</div>
+            <div class="kpi-note">Target finish: Dec 31</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${Math.round((s.taughtChapters/14)*100)}%; background:var(--green)"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Avg Student Score</div>
+            <div class="kpi-value">${s.avgScore === null ? "—" : s.avgScore + "%"}</div>
+            <div class="kpi-note">${state.tests.length} test(s) logged</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Total Tuition Income</div>
+            <div class="kpi-value">₹${combinedCollected.toLocaleString("en-IN")}</div>
+            <div class="kpi-note">C9: ₹${s.totalCollected.toLocaleString("en-IN")} • C7: ₹${s7.totalCollected.toLocaleString("en-IN")}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-16">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Dec – March Launch Checklist</div>
+                <div class="card-sub">Lock in your prep and logistics before April Day 1</div>
+              </div>
+              <span class="badge badge-blue">${state.launch.filter(Boolean).length}/${LAUNCH_CHECKLIST.length} Done</span>
+            </div>
+            <div>
+              ${LAUNCH_CHECKLIST.map((item, i) => `
+                <label class="check-row ${state.launch[i] ? 'done' : ''}">
+                  <input type="checkbox" ${state.launch[i] ? 'checked' : ''} onchange="toggleLaunch(${i})" />
+                  <span>${escapeHtml(item)}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Quick Actions & Weekend Rhythm</div>
+                <div class="card-sub">Sat & Sun Mornings • 2 Hours Each</div>
+              </div>
+            </div>
+            <div class="flex-row mb-12">
+              <button class="btn btn-primary" onclick="switchTab('prep')">Open My Prep</button>
+              <button class="btn" onclick="ui.prepSubView='redqueue'; switchTab('prep')">Red-Tag Queue (${s.unresolvedReds})</button>
+              <button class="btn" onclick="switchTab('classroom')">2-Hr Class Room</button>
+              <button class="btn" onclick="switchBatch('c7')">Switch to Class 7 →</button>
+            </div>
+            <div class="watch-box">
+              <strong>Your Class 9 Weekend Loop (2 Days × 2 Hrs):</strong><br/>
+              • <strong>Weekday Prep:</strong> 1.5–2 hrs self-prep (review Yellow/Red opening steps).<br/>
+              • <strong>Saturday Morning (2 hrs):</strong> 25m Concept + 80m Guided Solving + 15m Homework (8–10 Qs).<br/>
+              • <strong>Sunday Morning (2 hrs):</strong> 20m HW Check + 65m Practice + 30m 20-Mark Mini-Test + 5m Wrap-Up.
+            </div>
+            <div class="card-sub mt-12">
+              Students: <strong>${escapeHtml(state.students.s1.name)}</strong> &amp; <strong>${escapeHtml(state.students.s2.name)}</strong> • Expected Monthly (Both Batches): <strong>₹${(s.monthlyExpected + s7.monthlyExpected).toLocaleString("en-IN")}/mo</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLaunch(idx) { state.launch[idx] = !state.launch[idx]; saveState(); renderApp(); }
+
+    function renderPrep() {
+      const redItems = [];
+      CHAPTER_META.forEach(c => {
+        state.chapters[c.id].tags.forEach(t => {
+          if (t.level === "red" && !t.resolved) redItems.push({ ch: c, tag: t });
+        });
+      });
+
+      const filters = ["All", "Dec", "Jan", "Feb", "Mar", "Exemplar"];
+      let filtered = CHAPTER_META.filter(c => {
+        if (ui.prepFilter === "All") return true;
+        if (ui.prepFilter === "Exemplar") return c.exemplar;
+        return c.prepMonth === ui.prepFilter;
+      });
+
+      return `
+        <div class="space-between mb-12">
+          <div class="pill-bar" style="margin-bottom:0">
+            <button class="pill ${ui.prepSubView === 'chapters' ? 'active' : ''}" onclick="ui.prepSubView='chapters'; renderApp()">All 14 Chapters</button>
+            <button class="pill ${ui.prepSubView === 'redqueue' ? 'active' : ''}" onclick="ui.prepSubView='redqueue'; renderApp()">Red-Tag Blind Re-Solve Queue (${redItems.length})</button>
+          </div>
+          ${ui.prepSubView === "chapters" ? `
+            <div class="pill-bar" style="margin-bottom:0">
+              ${filters.map(f => `<button class="pill ${ui.prepFilter === f ? 'active' : ''}" onclick="ui.prepFilter='${f}'; renderApp()">${f}</button>`).join("")}
+            </div>
+          ` : ""}
+        </div>
+        ${ui.prepSubView === "redqueue" ? renderRedQueueHtml(redItems) : filtered.map(c => renderChapterCardHtml(c)).join("")}
+      `;
+    }
+
+    function renderRedQueueHtml(redItems) {
+      if (redItems.length === 0) {
+        return `<div class="card empty-state">No unresolved Red-Tag questions yet. Log tricky questions as Red inside any chapter to build your late-March blind re-solve queue.</div>`;
+      }
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Late-March Blind Re-Solve Queue</div>
+              <div class="card-sub">Close your Master Notebook, solve each question cold on rough paper, then mark it Green.</div>
+            </div>
+          </div>
+          ${redItems.map(({ ch, tag }) => `
+            <div class="phase-chip" style="background:var(--red-soft); border-color:#fecaca;">
+              <div>
+                <span class="badge badge-red">Ch ${ch.id}</span>
+                <strong>${escapeHtml(tag.qRef)}</strong>
+                <div class="card-sub">Opening-step hint: ${escapeHtml(tag.hint || "None logged")}</div>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="resolveTag(${ch.id}, '${tag.id}')">Mark Green ✓</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderChapterCardHtml(c) {
+      const ch = state.chapters[c.id];
+      const doneCount = ch.steps.filter(Boolean).length;
+      const confMap = {
+        none: { label: "Not Started", cls: "badge-gray" },
+        red: { label: "Shaky (Red)", cls: "badge-red" },
+        yellow: { label: "Okay (Yellow)", cls: "badge-yellow" },
+        green: { label: "Ready (Green)", cls: "badge-green" }
+      };
+      const conf = confMap[ch.confidence] || confMap.none;
+      const drawerOpen = !!ui.openDrawers[c.id];
+
+      return `
+        <div class="chapter-card">
+          <div class="chapter-top">
+            <div>
+              <div class="flex-row">
+                <span class="badge badge-blue">${c.part} • Ch ${c.id}</span>
+                <span class="badge badge-gray">Prep: ${c.prepMonth}</span>
+                ${c.exemplar ? '<span class="badge badge-purple">Exemplar Priority</span>' : ''}
+                <span class="badge ${conf.cls}">${conf.label}</span>
+              </div>
+              <div class="card-title" style="margin-top:6px;">${escapeHtml(c.title)}</div>
+            </div>
+            <div class="flex-row">
+              <select style="width:auto;" onchange="setConfidence(${c.id}, this.value)">
+                <option value="none" ${ch.confidence === 'none' ? 'selected' : ''}>Confidence: Not Started</option>
+                <option value="red" ${ch.confidence === 'red' ? 'selected' : ''}>Shaky (Red)</option>
+                <option value="yellow" ${ch.confidence === 'yellow' ? 'selected' : ''}>Okay (Yellow)</option>
+                <option value="green" ${ch.confidence === 'green' ? 'selected' : ''}>Ready (Green)</option>
+              </select>
+              <button class="btn btn-sm" onclick="toggleDrawer(${c.id})">
+                Yellow/Red Log (${ch.tags.filter(t => !t.resolved).length}) ${drawerOpen ? "▲" : "▼"}
+              </button>
+            </div>
+          </div>
+
+          <div class="watch-box"><strong>Watch Out For:</strong> ${escapeHtml(c.watch)}</div>
+
+          <div class="grid grid-2" style="gap:4px;">
+            ${PREP_STEPS.map((step, i) => `
+              <label class="check-row ${ch.steps[i] ? 'done' : ''}">
+                <input type="checkbox" ${ch.steps[i] ? 'checked' : ''} onchange="togglePrepStep(${c.id}, ${i})" />
+                <span style="font-size:13px;">${escapeHtml(step)}</span>
+              </label>
+            `).join("")}
+          </div>
+
+          <div class="progress-bar"><div class="progress-fill" style="width:${Math.round((doneCount/5)*100)}%"></div></div>
+
+          ${drawerOpen ? `
+            <div class="drawer">
+              <div class="card-title" style="font-size:13.5px; margin-bottom:8px;">Yellow / Red Question Log & Opening-Step Hints</div>
+              <div class="grid grid-3" style="gap:8px; margin-bottom:10px;">
+                <input type="text" id="tagRef-${c.id}" placeholder="e.g., Ex 4.2 Q5 / Example 3" />
+                <select id="tagLevel-${c.id}">
+                  <option value="red">Red (Got Stuck)</option>
+                  <option value="yellow">Yellow (Tricky Step)</option>
+                </select>
+                <input type="text" id="tagHint-${c.id}" placeholder="Opening-step hint (Line 1 move)" />
+              </div>
+              <button class="btn btn-sm btn-primary mb-12" onclick="addTag(${c.id})">+ Add Question</button>
+
+              ${ch.tags.length === 0 ? `<div class="card-sub">No questions logged for this chapter yet.</div>` : ch.tags.map(t => `
+                <div class="phase-chip" style="background:${t.resolved ? 'var(--green-soft)' : (t.level === 'red' ? 'var(--red-soft)' : 'var(--yellow-soft)')};">
+                  <div>
+                    <span class="badge ${t.resolved ? 'badge-green' : (t.level === 'red' ? 'badge-red' : 'badge-yellow')}">${t.resolved ? 'GREEN' : t.level.toUpperCase()}</span>
+                    <strong>${escapeHtml(t.qRef)}</strong> — <span class="card-sub">${escapeHtml(t.hint || "No hint")}</span>
+                  </div>
+                  <div class="flex-row">
+                    ${!t.resolved ? `<button class="btn btn-sm" onclick="resolveTag(${c.id}, '${t.id}')">Mark Green</button>` : ''}
+                    <button class="btn btn-sm btn-danger" onclick="deleteTag(${c.id}, '${t.id}')">×</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function togglePrepStep(chId, idx) { state.chapters[chId].steps[idx] = !state.chapters[chId].steps[idx]; saveState(); renderApp(); }
+    function setConfidence(chId, val) { state.chapters[chId].confidence = val; saveState(); renderApp(); }
+    function toggleDrawer(chId) { ui.openDrawers[chId] = !ui.openDrawers[chId]; renderApp(); }
+    function addTag(chId) {
+      const qRef = document.getElementById(`tagRef-${chId}`).value.trim();
+      const level = document.getElementById(`tagLevel-${chId}`).value;
+      const hint = document.getElementById(`tagHint-${chId}`).value.trim();
+      if (!qRef) return alert("Enter a question reference first.");
+      state.chapters[chId].tags.push({ id: "t_" + Date.now(), qRef, level, hint, resolved: false });
+      saveState(); renderApp();
+    }
+    function resolveTag(chId, tagId) {
+      const t = state.chapters[chId].tags.find(x => x.id === tagId);
+      if (t) t.resolved = true;
+      saveState(); renderApp();
+    }
+    function deleteTag(chId, tagId) {
+      state.chapters[chId].tags = state.chapters[chId].tags.filter(x => x.id !== tagId);
+      saveState(); renderApp();
+    }
+
+    function renderCalendar() {
+      const rhythmItems = [
+        "Weekday Tutor Prep (1.5–2 hrs): Pre-solve weekend's NCERT questions & Yellow/Red opening steps",
+        "Saturday Morning (2 hrs): 25m Concept + 80m Guided Solving + 15m Homework (8–10 Qs)",
+        "Sunday Morning (2 hrs): 20m Homework Check + 65m Practice + 30m 20-Mark Mini-Test + 5m Wrap-Up"
+      ];
+
+      return `
+        <div class="card mb-12">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Weekly Operating Rhythm (Sat & Sun • 2 Hrs Each)</div>
+              <div class="card-sub">Check off each step every week, then reset on Monday</div>
+            </div>
+            <button class="btn btn-sm" onclick="resetWeeklyRhythm()">Reset Week</button>
+          </div>
+          ${rhythmItems.map((txt, i) => `
+            <label class="check-row ${state.weeklyRhythm[i] ? 'done' : ''}">
+              <input type="checkbox" ${state.weeklyRhythm[i] ? 'checked' : ''} onchange="toggleRhythm(${i})" />
+              <span>${escapeHtml(txt)}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">April – February Teaching Roadmap (School-Sync Enabled)</div>
+              <div class="card-sub">Reassign any chapter's month if school teaches it earlier. Target finish: Dec 31.</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Ch</th><th>Chapter Title</th><th>Target Month</th><th>Status</th></tr></thead>
+              <tbody>
+                ${CHAPTER_META.map(c => {
+                  const ch = state.chapters[c.id];
+                  return `
+                    <tr>
+                      <td><strong>Ch ${c.id}</strong></td>
+                      <td>${escapeHtml(c.title)} ${c.exemplar ? '<span class="badge badge-purple">Exemplar</span>' : ''}</td>
+                      <td>
+                        <select style="width:auto;" onchange="setTeachMonth(${c.id}, this.value)">
+                          ${TEACH_MONTHS.map(m => `<option value="${m}" ${ch.teachMonth === m ? 'selected' : ''}>${m}</option>`).join("")}
+                        </select>
+                      </td>
+                      <td>
+                        <select style="width:auto;" onchange="setTeachStatus(${c.id}, this.value)">
+                          ${["Not Started", "In Progress", "Taught", "Revised"].map(st => `<option value="${st}" ${ch.teachStatus === st ? 'selected' : ''}>${st}</option>`).join("")}
+                        </select>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleRhythm(i) { state.weeklyRhythm[i] = !state.weeklyRhythm[i]; saveState(); renderApp(); }
+    function resetWeeklyRhythm() { state.weeklyRhythm = [false, false, false]; saveState(); renderApp(); }
+    function setTeachMonth(chId, m) { state.chapters[chId].teachMonth = m; saveState(); }
+    function setTeachStatus(chId, st) { state.chapters[chId].teachStatus = st; saveState(); }
+
+    function renderDiagnostic() {
+      const sKey = ui.diagStudent;
+      const ans = state.diagnostic[sKey] || {};
+      return `
+        <div class="card mb-12">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Side-by-Side Foundational Gap Map (Class 6–8 Basics)</div>
+              <div class="card-sub">Gaps flagged here automatically show up in the Class Room when you teach dependent chapters.</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Prerequisite Pillar</th><th>Dependent Chapters</th><th>${escapeHtml(state.students.s1.name)}</th><th>${escapeHtml(state.students.s2.name)}</th></tr>
+              </thead>
+              <tbody>
+                ${PILLARS.map(p => {
+                  const r1 = getStudentPillarStatus("s1", p.id);
+                  const r2 = getStudentPillarStatus("s2", p.id);
+                  return `
+                    <tr>
+                      <td><strong>${escapeHtml(p.name)}</strong><div class="card-sub">${escapeHtml(p.skills)}</div></td>
+                      <td>${escapeHtml(p.chapters)}</td>
+                      <td><span class="badge ${r1.cls}">${r1.label}</span></td>
+                      <td><span class="badge ${r2.cls}">${r2.label}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Day 1 Diagnostic Runner (10 Questions)</div>
+              <div class="card-sub">Select a student and record their answers.</div>
+            </div>
+            <div class="flex-row">
+              <button class="pill ${sKey === 's1' ? 'active' : ''}" onclick="ui.diagStudent='s1'; renderApp()">${escapeHtml(state.students.s1.name)}</button>
+              <button class="pill ${sKey === 's2' ? 'active' : ''}" onclick="ui.diagStudent='s2'; renderApp()">${escapeHtml(state.students.s2.name)}</button>
+              <button class="btn btn-sm btn-danger" onclick="resetDiagnostic('${sKey}')">Clear</button>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            ${PILLARS.map(p => `
+              <div class="card" style="background:var(--surface-2); box-shadow:none;">
+                <div class="card-title" style="font-size:14px;">${escapeHtml(p.name)}</div>
+                <div class="card-sub mb-12">Feeds into: ${escapeHtml(p.chapters)}</div>
+                ${p.questions.map((q, qi) => {
+                  const chosen = ans[q.id];
+                  return `
+                    <div class="mb-12">
+                      <div style="font-weight:600; font-size:13px; margin-bottom:6px;">Q${qi + 1}. ${escapeHtml(q.prompt)}</div>
+                      ${q.options.map((opt, oi) => {
+                        let cls = "";
+                        if (chosen !== undefined) {
+                          if (oi === q.correct) cls = "correct";
+                          else if (oi === chosen) cls = "wrong";
+                        }
+                        return `<button class="option-btn ${cls}" onclick="answerDiag('${sKey}', '${q.id}', ${oi})">${escapeHtml(opt)}</button>`;
+                      }).join("")}
+                      ${chosen !== undefined ? `<div class="card-sub" style="margin-top:4px;">💡 ${escapeHtml(q.exp)}</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerDiag(sKey, qId, optIdx) { state.diagnostic[sKey][qId] = optIdx; saveState(); renderApp(); }
+    function resetDiagnostic(sKey) { state.diagnostic[sKey] = {}; saveState(); renderApp(); }
+
+    function renderStudents() {
+      return `
+        <div class="grid grid-2 mb-12">
+          ${["s1", "s2"].map(k => `
+            <div class="card">
+              <div class="card-title mb-12">${k === "s1" ? "Student 1 Profile" : "Student 2 Profile"}</div>
+              <div class="grid" style="gap:10px;">
+                <div><label class="field-label">Student Name</label><input type="text" value="${escapeHtml(state.students[k].name)}" onchange="updateStudent('${k}', 'name', this.value)" /></div>
+                <div><label class="field-label">School / Notes</label><input type="text" value="${escapeHtml(state.students[k].notes)}" placeholder="e.g., Strong in algebra, rushes geometry steps" onchange="updateStudent('${k}', 'notes', this.value)" /></div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card mb-12">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Score Trend Chart (%)</div>
+              <div class="card-sub"><span style="color:var(--primary); font-weight:700;">● ${escapeHtml(state.students.s1.name)}</span> &nbsp; <span style="color:var(--purple); font-weight:700;">● ${escapeHtml(state.students.s2.name)}</span></div>
+            </div>
+          </div>
+          ${renderScoreSvgC9()}
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title mb-12">Log Weekly Mini-Test / Exam</div>
+            <div class="grid grid-2" style="gap:8px;">
+              <div><label class="field-label">Test Name</label><input type="text" id="tName" placeholder="e.g., Ch 1 Mini-Test" /></div>
+              <div><label class="field-label">Date</label><input type="date" id="tDate" /></div>
+              <div><label class="field-label">Max Marks</label><input type="number" id="tMax" value="20" /></div>
+              <div><label class="field-label">Chapter</label>
+                <select id="tCh">${CHAPTER_META.map(c => `<option value="Ch ${c.id}">Ch ${c.id}: ${escapeHtml(c.title.slice(0, 22))}</option>`).join("")}<option value="Full Mock">Full Syllabus Mock</option></select>
+              </div>
+              <div><label class="field-label">${escapeHtml(state.students.s1.name)} Score</label><input type="number" id="tS1" placeholder="e.g., 17" /></div>
+              <div><label class="field-label">${escapeHtml(state.students.s2.name)} Score</label><input type="number" id="tS2" placeholder="e.g., 15" /></div>
+            </div>
+            <button class="btn btn-primary mt-12" onclick="addTest()">+ Log Test Score</button>
+
+            <div class="table-wrap mt-16">
+              <table>
+                <thead><tr><th>Test</th><th>${escapeHtml(state.students.s1.name)}</th><th>${escapeHtml(state.students.s2.name)}</th><th></th></tr></thead>
+                <tbody>
+                  ${state.tests.length === 0 ? `<tr><td colspan="4" class="empty-state">No tests logged yet.</td></tr>` : state.tests.slice().reverse().map(t => `
+                    <tr>
+                      <td><strong>${escapeHtml(t.name)}</strong><div class="card-sub">${escapeHtml(t.date || "")} • ${escapeHtml(t.chapter)}</div></td>
+                      <td>${t.s1}/${t.max} (${Math.round((t.s1/t.max)*100)}%)</td>
+                      <td>${t.s2}/${t.max} (${Math.round((t.s2/t.max)*100)}%)</td>
+                      <td><button class="btn btn-sm btn-danger" onclick="deleteTest('${t.id}')">×</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-12">Weekend Attendance & Homework (Sat & Sun)</div>
+            <div class="grid grid-2" style="gap:8px;">
+              <div><label class="field-label">Date</label><input type="date" id="aDate" /></div>
+              <div><label class="field-label">Weekend Slot</label>
+                <select id="aSlot">
+                  <option value="Saturday Morning (2 hrs — Teach)">Saturday Morning (2 hrs — Teach)</option>
+                  <option value="Sunday Morning (2 hrs — Review + Test)">Sunday Morning (2 hrs — Review + Test)</option>
+                </select>
+              </div>
+              <div><label class="field-label">${escapeHtml(state.students.s1.name)}</label>
+                <select id="aS1">
+                  <option value="Present • HW Done">Present • HW Done</option>
+                  <option value="Present • HW Missed">Present • HW Missed</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </div>
+              <div><label class="field-label">${escapeHtml(state.students.s2.name)}</label>
+                <select id="aS2">
+                  <option value="Present • HW Done">Present • HW Done</option>
+                  <option value="Present • HW Missed">Present • HW Missed</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn btn-primary mt-12" onclick="addAttendance()">+ Log Session</button>
+
+            <div class="table-wrap mt-16">
+              <table>
+                <thead><tr><th>Session</th><th>${escapeHtml(state.students.s1.name)}</th><th>${escapeHtml(state.students.s2.name)}</th><th></th></tr></thead>
+                <tbody>
+                  ${state.attendance.length === 0 ? `<tr><td colspan="4" class="empty-state">No sessions logged yet.</td></tr>` : state.attendance.slice().reverse().map(a => `
+                    <tr>
+                      <td><strong>${escapeHtml(a.date || "Session")}</strong><div class="card-sub">${escapeHtml(a.slot)}</div></td>
+                      <td>${escapeHtml(a.s1)}</td>
+                      <td>${escapeHtml(a.s2)}</td>
+                      <td><button class="btn btn-sm btn-danger" onclick="deleteAttendance('${a.id}')">×</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScoreSvgC9() {
+      if (state.tests.length === 0) return `<div class="empty-state">Log at least one test below to visualize both students' percentage trend.</div>`;
+      const W = 680, H = 190, padL = 36, padR = 20, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const n = state.tests.length;
+      const xAt = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+      const yAt = pct => padT + plotH - (Math.max(0, Math.min(100, pct)) / 100) * plotH;
+      const pts1 = state.tests.map((t, i) => `${xAt(i)},${yAt((t.s1 / t.max) * 100)}`).join(" ");
+      const pts2 = state.tests.map((t, i) => `${xAt(i)},${yAt((t.s2 / t.max) * 100)}`).join(" ");
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:220px;">
+          ${[0, 25, 50, 75, 100].map(v => `
+            <line x1="${padL}" y1="${yAt(v)}" x2="${W - padR}" y2="${yAt(v)}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+            <text x="6" y="${yAt(v) + 4}" font-size="10" fill="#64748b">${v}%</text>
+          `).join("")}
+          ${n > 1 ? `<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${pts1}" />` : ""}
+          ${n > 1 ? `<polyline fill="none" stroke="#7c3aed" stroke-width="2.5" points="${pts2}" />` : ""}
+          ${state.tests.map((t, i) => `
+            <circle cx="${xAt(i)}" cy="${yAt((t.s1 / t.max) * 100)}" r="4.5" fill="#2563eb" />
+            <circle cx="${xAt(i)}" cy="${yAt((t.s2 / t.max) * 100)}" r="4.5" fill="#7c3aed" />
+            <text x="${xAt(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(t.name.slice(0, 10))}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function updateStudent(k, field, val) { state.students[k][field] = val.trim() || (k === "s1" ? "Student 1" : "Student 2"); saveState(); renderApp(); }
+    function addTest() {
+      const name = document.getElementById("tName").value.trim();
+      const date = document.getElementById("tDate").value;
+      const max = Number(document.getElementById("tMax").value);
+      const chapter = document.getElementById("tCh").value;
+      const s1 = Number(document.getElementById("tS1").value);
+      const s2 = Number(document.getElementById("tS2").value);
+      if (!name || !max) return alert("Enter test name and max marks.");
+      state.tests.push({ id: "tst_" + Date.now(), name, date, max, chapter, s1, s2 });
+      saveState(); renderApp();
+    }
+    function deleteTest(id) { state.tests = state.tests.filter(t => t.id !== id); saveState(); renderApp(); }
+    function addAttendance() {
+      const date = document.getElementById("aDate").value;
+      const slot = document.getElementById("aSlot").value;
+      const s1 = document.getElementById("aS1").value;
+      const s2 = document.getElementById("aS2").value;
+      state.attendance.push({ id: "att_" + Date.now(), date, slot, s1, s2 });
+      saveState(); renderApp();
+    }
+    function deleteAttendance(id) { state.attendance = state.attendance.filter(a => a.id !== id); saveState(); renderApp(); }
+
+    function renderClassroomC9() {
+      const chMeta = CHAPTER_META.find(c => c.id === Number(ui.classroomChapter));
+      const chState = state.chapters[chMeta.id];
+      const gaps = [];
+      chMeta.pillars.forEach(pid => {
+        const p = PILLARS.find(x => x.id === pid);
+        const r1 = getStudentPillarStatus("s1", pid);
+        const r2 = getStudentPillarStatus("s2", pid);
+        if (r1.gap || r2.gap) gaps.push({ pillar: p.name, s1: r1.gap, s2: r2.gap });
+      });
+
+      const phases = classPhasesC9[ui.classModeC9];
+
+      return `
+        <div class="card mb-12">
+          <div class="space-between">
+            <div>
+              <div class="card-title">Today's Teaching Chapter</div>
+              <div class="card-sub">Surfaces prerequisite gaps & your Yellow/Red opening-step hints automatically</div>
+            </div>
+            <select style="width:auto; min-width:260px;" onchange="ui.classroomChapter=Number(this.value); renderApp()">
+              ${CHAPTER_META.map(c => `<option value="${c.id}" ${c.id === chMeta.id ? 'selected' : ''}>Ch ${c.id}: ${escapeHtml(c.title)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="grid grid-2 mt-12">
+            <div class="watch-box" style="margin:0;">
+              <strong>Prerequisite Gap Alerts:</strong><br/>
+              ${gaps.length === 0
+                ? "No foundational gaps flagged for this chapter (or run the Day 1 Diagnostic first)."
+                : gaps.map(g => `• <strong>${escapeHtml(g.pillar)}</strong>: ${g.s1 ? escapeHtml(state.students.s1.name) : ''} ${g.s1 && g.s2 ? '& ' : ''}${g.s2 ? escapeHtml(state.students.s2.name) : ''} — do a 10-min warmup first.`).join("<br/>")
+              }
+            </div>
+            <div class="watch-box" style="margin:0; border-left-color:var(--yellow);">
+              <strong>Your Logged Yellow/Red Opening Hints:</strong><br/>
+              ${chState.tags.length === 0
+                ? "No tricky questions logged for this chapter in My Prep yet."
+                : chState.tags.map(t => `• <strong>${escapeHtml(t.qRef)}</strong>: ${escapeHtml(t.hint || "No hint")}`).join("<br/>")
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mb-12">
+          <div class="card">
+            <div class="card-title">20-Min Pre-Class Ritual Timer</div>
+            <div class="card-sub">Evening before class: rehearse Line 1 of every Yellow/Red question</div>
+            <div class="timer-display" id="ritualDisplay">${fmtTime(ritualTimer.seconds)}</div>
+            <div class="flex-row mb-12">
+              <button class="btn btn-primary" onclick="toggleRitualTimer()">${ritualTimer.running ? "Pause" : "Start"}</button>
+              <button class="btn" onclick="resetRitualTimer()">Reset 20:00</button>
+            </div>
+            <div class="card-sub">
+              1. Flip through today's section in Master Notebook.<br/>
+              2. Mentally rehearse the opening move of Yellow/Red questions.<br/>
+              3. Pick 8–10 targeted homework problems before class starts.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="space-between mb-12">
+              <div>
+                <div class="card-title">120-Min (2-Hour) Live Class Timer</div>
+                <div class="card-sub">Sat & Sun Morning Schedule</div>
+              </div>
+              <div class="flex-row">
+                <button class="pill ${ui.classModeC9 === 'sat' ? 'active' : ''}" onclick="setClassModeC9('sat')">Saturday (Teach)</button>
+                <button class="pill ${ui.classModeC9 === 'sun' ? 'active' : ''}" onclick="setClassModeC9('sun')">Sunday (Test Day)</button>
+              </div>
+            </div>
+            <div class="timer-display" id="liveDisplayC9">${fmtTime(liveTimerC9.seconds)}</div>
+            <div class="flex-row mb-12">
+              <button class="btn btn-primary" onclick="toggleLiveTimerC9()">${liveTimerC9.running ? "Pause" : "Start"}</button>
+              <button class="btn" onclick="prevPhaseC9()">← Prev</button>
+              <button class="btn" onclick="nextPhaseC9()">Next →</button>
+              <button class="btn" onclick="resetLivePhaseC9()">Reset Phase</button>
+            </div>
+            ${phases.map((p, i) => `
+              <div class="phase-chip ${i === liveTimerC9.phaseIdx ? 'active' : ''}">
+                <span>${i + 1}. ${escapeHtml(p.name)}</span>
+                <span>${p.mins} min</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-12">Parking Lot (Mid-Class Doubt Catcher)</div>
+          <div class="flex-row mb-12">
+            <input type="text" id="parkInput" placeholder="e.g., RD Sharma Ch 5 Q14 — chord bisector proof" style="flex:1; min-width:220px;" />
+            <button class="btn btn-primary" onclick="addParking()">+ Park Doubt</button>
+          </div>
+          ${state.parkingLot.length === 0 ? `<div class="card-sub">Parking lot is clear.</div>` : state.parkingLot.map(p => `
+            <div class="phase-chip" style="background:${p.resolved ? 'var(--green-soft)' : 'var(--surface-2)'}">
+              <span style="${p.resolved ? 'text-decoration:line-through; color:var(--muted)' : ''}">
+                <strong>Ch ${p.chapter}:</strong> ${escapeHtml(p.question)}
+              </span>
+              <div class="flex-row">
+                <button class="btn btn-sm" onclick="toggleParking('${p.id}')">${p.resolved ? "Reopen" : "Cleared ✓"}</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteParking('${p.id}')">×</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function toggleRitualTimer() {
+      if (ritualTimer.running) { clearInterval(ritualTimer.interval); ritualTimer.running = false; }
+      else {
+        ritualTimer.running = true;
+        ritualTimer.interval = setInterval(() => {
+          if (ritualTimer.seconds > 0) {
+            ritualTimer.seconds--;
+            const d = document.getElementById("ritualDisplay");
+            if (d) d.textContent = fmtTime(ritualTimer.seconds);
+          } else { clearInterval(ritualTimer.interval); ritualTimer.running = false; }
+        }, 1000);
+      }
+      renderApp();
+    }
+    function resetRitualTimer() { clearInterval(ritualTimer.interval); ritualTimer.running = false; ritualTimer.seconds = 20 * 60; renderApp(); }
+
+    function setClassModeC9(mode) {
+      clearInterval(liveTimerC9.interval);
+      ui.classModeC9 = mode;
+      liveTimerC9.running = false;
+      liveTimerC9.phaseIdx = 0;
+      liveTimerC9.seconds = classPhasesC9[mode][0].mins * 60;
+      renderApp();
+    }
+    function toggleLiveTimerC9() {
+      if (liveTimerC9.running) { clearInterval(liveTimerC9.interval); liveTimerC9.running = false; }
+      else {
+        liveTimerC9.running = true;
+        liveTimerC9.interval = setInterval(() => {
+          if (liveTimerC9.seconds > 0) {
+            liveTimerC9.seconds--;
+            const d = document.getElementById("liveDisplayC9");
+            if (d) d.textContent = fmtTime(liveTimerC9.seconds);
+          } else { clearInterval(liveTimerC9.interval); liveTimerC9.running = false; }
+        }, 1000);
+      }
+      renderApp();
+    }
+    function prevPhaseC9() {
+      if (liveTimerC9.phaseIdx > 0) {
+        clearInterval(liveTimerC9.interval); liveTimerC9.running = false;
+        liveTimerC9.phaseIdx--; liveTimerC9.seconds = classPhasesC9[ui.classModeC9][liveTimerC9.phaseIdx].mins * 60;
+        renderApp();
+      }
+    }
+    function nextPhaseC9() {
+      const list = classPhasesC9[ui.classModeC9];
+      if (liveTimerC9.phaseIdx < list.length - 1) {
+        clearInterval(liveTimerC9.interval); liveTimerC9.running = false;
+        liveTimerC9.phaseIdx++; liveTimerC9.seconds = list[liveTimerC9.phaseIdx].mins * 60;
+        renderApp();
+      }
+    }
+    function resetLivePhaseC9() {
+      clearInterval(liveTimerC9.interval); liveTimerC9.running = false;
+      liveTimerC9.seconds = classPhasesC9[ui.classModeC9][liveTimerC9.phaseIdx].mins * 60;
+      renderApp();
+    }
+
+    function addParking() {
+      const q = document.getElementById("parkInput").value.trim();
+      if (!q) return;
+      state.parkingLot.push({ id: "pk_" + Date.now(), chapter: ui.classroomChapter, question: q, resolved: false });
+      saveState(); renderApp();
+    }
+    function toggleParking(id) {
+      const item = state.parkingLot.find(x => x.id === id);
+      if (item) item.resolved = !item.resolved;
+      saveState(); renderApp();
+    }
+    function deleteParking(id) { state.parkingLot = state.parkingLot.filter(x => x.id !== id); saveState(); renderApp(); }
+
+    function renderLogisticsC9() {
+      const feeRate = Number(state.logistics.feePerStudent) || 0;
+      const stats = getC9Stats();
+      const s7 = getC7Stats();
+      const totalExpected = FEE_MONTHS_C9.length * 2 * feeRate;
+
+      return `
+        <div class="card mb-12">
+          <div class="card-title mb-12">Class 9 CBSE Tuition Terms & Schedule</div>
+          <div class="grid grid-3" style="gap:10px;">
+            <div><label class="field-label">Days / Week</label><input type="text" value="${escapeHtml(state.logistics.daysPerWeek)}" onchange="updateLogistics('daysPerWeek', this.value)" /></div>
+            <div><label class="field-label">Class Duration</label><input type="text" value="${escapeHtml(state.logistics.duration)}" onchange="updateLogistics('duration', this.value)" /></div>
+            <div><label class="field-label">Mode / Location</label><input type="text" value="${escapeHtml(state.logistics.mode)}" onchange="updateLogistics('mode', this.value)" /></div>
+            <div><label class="field-label">Monthly Fee per Student (₹)</label><input type="number" value="${feeRate}" onchange="updateLogistics('feePerStudent', Number(this.value))" /></div>
+            <div><label class="field-label">Payment Due Date</label><input type="text" value="${escapeHtml(state.logistics.dueDate)}" onchange="updateLogistics('dueDate', this.value)" /></div>
+            <div><label class="field-label">Session Start</label><input type="text" value="${escapeHtml(state.logistics.startMonth)}" onchange="updateLogistics('startMonth', this.value)" /></div>
+          </div>
+          <div class="watch-box mt-12">
+            <strong>Combined All-Batch Earnings:</strong> Class 9 Collected <strong>₹${stats.totalCollected.toLocaleString("en-IN")}</strong> + Class 7 Collected <strong>₹${s7.totalCollected.toLocaleString("en-IN")}</strong> = <strong>₹${(stats.totalCollected + s7.totalCollected).toLocaleString("en-IN")}</strong> total.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Class 9 Fee Tracker (April 2027 – March 2028)</div>
+              <div class="card-sub">Collected: <strong>₹${stats.totalCollected.toLocaleString("en-IN")}</strong> • Pending: <strong>₹${(totalExpected - stats.totalCollected).toLocaleString("en-IN")}</strong></div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Month</th><th>${escapeHtml(state.students.s1.name)} (₹${feeRate})</th><th>${escapeHtml(state.students.s2.name)} (₹${feeRate})</th><th>Month Total</th></tr>
+              </thead>
+              <tbody>
+                ${FEE_MONTHS_C9.map(m => {
+                  const row = state.fees[m] || { s1: false, s2: false };
+                  const mTotal = (row.s1 ? feeRate : 0) + (row.s2 ? feeRate : 0);
+                  return `
+                    <tr>
+                      <td><strong>${m}</strong></td>
+                      <td><button class="fee-btn ${row.s1 ? 'fee-paid' : 'fee-unpaid'}" onclick="toggleFee('${m}', 's1')">${row.s1 ? 'Paid ✓' : 'Unpaid'}</button></td>
+                      <td><button class="fee-btn ${row.s2 ? 'fee-paid' : 'fee-unpaid'}" onclick="toggleFee('${m}', 's2')">${row.s2 ? 'Paid ✓' : 'Unpaid'}</button></td>
+                      <td><strong>₹${mTotal.toLocaleString("en-IN")}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateLogistics(field, val) { state.logistics[field] = val; saveState(); renderApp(); }
+    function toggleFee(month, sKey) { state.fees[month][sKey] = !state.fees[month][sKey]; saveState(); renderApp(); }
+
+    // ==================== RENDER: CLASS 7 WBBSE VIEWS ====================
+    function renderC7Overview() {
+      const c7 = state.c7;
+      const s7 = getC7Stats();
+      const s9 = getC9Stats();
+      const rhythmItems = [
+        "Day 1 (2 hrs): Maths (Ganit Prabha) — concept + guided solving + homework",
+        "Day 2 (2 hrs): Quick Maths HW check + Science (Paribesh O Bigyan) + Q&A writing",
+        "Day 3 (2 hrs): Geography (Amader Prithibi) / Other Subject + 40-min Weekly Test"
+      ];
+
+      const bySubj = ["Maths", "Science", "Geography", "Other"].map(subj => {
+        const list = c7.chapters.filter(c => c.subject === subj);
+        const done = list.filter(c => c.status === "Taught" || c.status === "Revised").length;
+        return { subj, total: list.length, done, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
+      });
+
+      return `
+        <div class="grid grid-5">
+          <div class="card">
+            <div class="kpi-label">C7 Syllabus Done</div>
+            <div class="kpi-value">${s7.pct}%</div>
+            <div class="kpi-note">${s7.taughtCh} / ${s7.totalCh} chapters</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${s7.pct}%; background:var(--teal)"></div></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Classes Logged</div>
+            <div class="kpi-value">${c7.sessions.length}</div>
+            <div class="kpi-note">3 days/wk × 2 hrs</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Avg Test Score</div>
+            <div class="kpi-value">${s7.avgScore === null ? "—" : s7.avgScore + "%"}</div>
+            <div class="kpi-note">${c7.tests.length} test(s) logged</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Class 7 Fees</div>
+            <div class="kpi-value">₹${s7.totalCollected.toLocaleString("en-IN")}</div>
+            <div class="kpi-note">${s7.paidMonths} / 12 months paid</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Combined Income</div>
+            <div class="kpi-value">₹${(s7.totalCollected + s9.totalCollected).toLocaleString("en-IN")}</div>
+            <div class="kpi-note">Class 9 + Class 7 total</div>
+          </div>
+        </div>
+
+        <div class="grid grid-2 mt-16">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Class 7 Weekly Rhythm (3 Days × 2 Hrs)</div>
+                <div class="card-sub">Reset every Sunday night</div>
+              </div>
+              <button class="btn btn-sm" onclick="resetC7Rhythm()">Reset Week</button>
+            </div>
+            ${rhythmItems.map((txt, i) => `
+              <label class="check-row ${c7.weeklyRhythm[i] ? 'done' : ''}">
+                <input type="checkbox" ${c7.weeklyRhythm[i] ? 'checked' : ''} onchange="toggleC7Rhythm(${i})" />
+                <span>${escapeHtml(txt)}</span>
+              </label>
+            `).join("")}
+
+            <div class="card-title mt-16 mb-12" style="font-size:14px;">Subject-Wise Progress</div>
+            ${bySubj.map(b => `
+              <div class="mb-12">
+                <div class="space-between" style="font-size:12.5px;">
+                  <strong>${b.subj}</strong>
+                  <span>${b.done}/${b.total} (${b.pct}%)</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${b.pct}%; background:var(--teal)"></div></div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-12">Student Profile (WBBSE English Medium)</div>
+            <div class="grid" style="gap:10px;">
+              <div><label class="field-label">Student Name</label><input type="text" value="${escapeHtml(c7.student.name)}" onchange="updateC7Student('name', this.value)" /></div>
+              <div><label class="field-label">School / Board</label><input type="text" value="${escapeHtml(c7.student.school)}" onchange="updateC7Student('school', this.value)" /></div>
+              <div><label class="field-label">Strengths / Weak Areas Notes</label><input type="text" value="${escapeHtml(c7.student.notes)}" placeholder="e.g., Needs help with fractions & Science diagrams" onchange="updateC7Student('notes', this.value)" /></div>
+            </div>
+            <div class="flex-row mt-16">
+              <button class="btn btn-teal" onclick="switchTab('c7_syllabus')">Open 3-Summative Syllabus</button>
+              <button class="btn" onclick="switchTab('c7_classroom')">Launch 2-Hr Timer</button>
+            </div>
+            <div class="watch-box mt-12">
+              <strong>WBBSE Exam Cycle:</strong> 1st Summative (April) • 2nd Summative (August) • 3rd Summative (December). Keep a 4th day strictly for exam weeks if needed.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleC7Rhythm(i) { state.c7.weeklyRhythm[i] = !state.c7.weeklyRhythm[i]; saveState(); renderApp(); }
+    function resetC7Rhythm() { state.c7.weeklyRhythm = [false, false, false]; saveState(); renderApp(); }
+    function updateC7Student(field, val) { state.c7.student[field] = val.trim() || "Class 7 Student"; saveState(); renderApp(); }
+
+    function renderC7Syllabus() {
+      const c7 = state.c7;
+      const subjs = ["All", "Maths", "Science", "Geography", "Other"];
+      const sums = ["All", "1st Summative", "2nd Summative", "3rd Summative"];
+
+      const filtered = c7.chapters.filter(c => {
+        if (ui.c7SubjFilter !== "All" && c.subject !== ui.c7SubjFilter) return false;
+        if (ui.c7SumFilter !== "All" && c.summative !== ui.c7SumFilter) return false;
+        return true;
+      });
+
+      const subjBadge = s => s === "Maths" ? "badge-blue" : s === "Science" ? "badge-teal" : s === "Geography" ? "badge-yellow" : "badge-purple";
+
+      return `
+        <div class="card mb-12">
+          <div class="card-title mb-12">Add Custom Chapter / Topic (History, English, or Extra)</div>
+          <div class="grid grid-3" style="gap:8px;">
+            <select id="c7NewSubj">
+              <option value="Maths">Maths (Ganit Prabha)</option>
+              <option value="Science">Science (Paribesh O Bigyan)</option>
+              <option value="Geography">Geography (Amader Prithibi)</option>
+              <option value="Other" selected>Other (History / English / etc.)</option>
+            </select>
+            <select id="c7NewSum">
+              <option value="1st Summative">1st Summative (Apr)</option>
+              <option value="2nd Summative">2nd Summative (Aug)</option>
+              <option value="3rd Summative">3rd Summative (Dec)</option>
+            </select>
+            <input type="text" id="c7NewTitle" placeholder="e.g., History Ch 3: Mughal Empire" />
+          </div>
+          <button class="btn btn-teal btn-sm mt-12" onclick="addC7Chapter()">+ Add Chapter</button>
+        </div>
+
+        <div class="card">
+          <div class="space-between mb-12">
+            <div class="pill-bar" style="margin-bottom:0">
+              ${subjs.map(s => `<button class="pill ${ui.c7SubjFilter === s ? 'active' : ''}" onclick="ui.c7SubjFilter='${s}'; renderApp()">${s}</button>`).join("")}
+            </div>
+            <div class="pill-bar" style="margin-bottom:0">
+              ${sums.map(sm => `<button class="pill ${ui.c7SumFilter === sm ? 'active' : ''}" onclick="ui.c7SumFilter='${sm}'; renderApp()">${sm}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Chapter / Topic</th><th>Evaluation</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                ${filtered.length === 0 ? `<tr><td colspan="5" class="empty-state">No chapters match this filter.</td></tr>` : filtered.map(c => `
+                  <tr>
+                    <td><span class="badge ${subjBadge(c.subject)}">${escapeHtml(c.subject)}</span></td>
+                    <td><strong>${escapeHtml(c.title)}</strong></td>
+                    <td>
+                      <select style="width:auto;" onchange="updateC7Chapter('${c.id}', 'summative', this.value)">
+                        ${["1st Summative", "2nd Summative", "3rd Summative"].map(sm => `<option value="${sm}" ${c.summative === sm ? 'selected' : ''}>${sm}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td>
+                      <select style="width:auto;" onchange="updateC7Chapter('${c.id}', 'status', this.value)">
+                        ${["Not Started", "In Progress", "Taught", "Revised"].map(st => `<option value="${st}" ${c.status === st ? 'selected' : ''}>${st}</option>`).join("")}
+                      </select>
+                    </td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteC7Chapter('${c.id}')">×</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function addC7Chapter() {
+      const subject = document.getElementById("c7NewSubj").value;
+      const summative = document.getElementById("c7NewSum").value;
+      const title = document.getElementById("c7NewTitle").value.trim();
+      if (!title) return alert("Enter a chapter title first.");
+      state.c7.chapters.push({ id: "c7ch_" + Date.now(), subject, summative, title, status: "Not Started" });
+      saveState(); renderApp();
+    }
+    function updateC7Chapter(id, field, val) {
+      const ch = state.c7.chapters.find(x => x.id === id);
+      if (ch) ch[field] = val;
+      saveState();
+    }
+    function deleteC7Chapter(id) {
+      state.c7.chapters = state.c7.chapters.filter(x => x.id !== id);
+      saveState(); renderApp();
+    }
+
+    function renderC7Sessions() {
+      const c7 = state.c7;
+      return `
+        <div class="card mb-12">
+          <div class="card-header">
+            <div>
+              <div class="card-title">${escapeHtml(c7.student.name)} — Test Score Trend (%)</div>
+              <div class="card-sub">Tracks Maths, Science, Geography & Other evaluations</div>
+            </div>
+          </div>
+          ${renderScoreSvgC7()}
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-title mb-12">Log Class Session (3 Days/Wk × 2 Hrs)</div>
+            <div class="grid grid-2" style="gap:8px;">
+              <div><label class="field-label">Date</label><input type="date" id="c7sDate" /></div>
+              <div><label class="field-label">Slot</label>
+                <select id="c7sSlot">
+                  <option value="Day 1 (2 hrs — Maths)">Day 1 (2 hrs — Maths)</option>
+                  <option value="Day 2 (2 hrs — Science + Maths)">Day 2 (2 hrs — Science + Maths)</option>
+                  <option value="Day 3 (2 hrs — Geo/Other + Test)">Day 3 (2 hrs — Geo/Other + Test)</option>
+                  <option value="Extra Exam-Week Class">Extra Exam-Week Class</option>
+                </select>
+              </div>
+              <div><label class="field-label">Attendance & HW</label>
+                <select id="c7sHw">
+                  <option value="Present • HW Done">Present • HW Done</option>
+                  <option value="Present • HW Missed">Present • HW Missed</option>
+                  <option value="Absent">Absent</option>
+                </select>
+              </div>
+              <div><label class="field-label">Topic / Note</label><input type="text" id="c7sNote" placeholder="e.g., Ratio Ex 2.1 + Heat" /></div>
+            </div>
+            <div class="mt-12">
+              <label class="field-label">Subjects Covered Today</label>
+              <div class="flex-row">
+                <label class="subj-check"><input type="checkbox" class="c7sSubj" value="Maths" checked /> Maths</label>
+                <label class="subj-check"><input type="checkbox" class="c7sSubj" value="Science" /> Science</label>
+                <label class="subj-check"><input type="checkbox" class="c7sSubj" value="Geography" /> Geography</label>
+                <label class="subj-check"><input type="checkbox" class="c7sSubj" value="Other" /> Other</label>
+              </div>
+            </div>
+            <button class="btn btn-teal mt-12" onclick="addC7Session()">+ Log Class Session</button>
+
+            <div class="table-wrap mt-16">
+              <table>
+                <thead><tr><th>Session</th><th>Subjects</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  ${c7.sessions.length === 0 ? `<tr><td colspan="4" class="empty-state">No Class 7 sessions logged yet.</td></tr>` : c7.sessions.slice().reverse().map(s => `
+                    <tr>
+                      <td><strong>${escapeHtml(s.date || "Session")}</strong><div class="card-sub">${escapeHtml(s.slot)}${s.note ? " • " + escapeHtml(s.note) : ""}</div></td>
+                      <td>${s.subjects.map(sb => `<span class="badge badge-teal" style="margin:1px;">${escapeHtml(sb)}</span>`).join("")}</td>
+                      <td>${escapeHtml(s.hw)}</td>
+                      <td><button class="btn btn-sm btn-danger" onclick="deleteC7Session('${s.id}')">×</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-12">Log Weekly Test / Summative Exam</div>
+            <div class="grid grid-2" style="gap:8px;">
+              <div><label class="field-label">Test Name</label><input type="text" id="c7tName" placeholder="e.g., Ratio & Heat Test" /></div>
+              <div><label class="field-label">Date</label><input type="date" id="c7tDate" /></div>
+              <div><label class="field-label">Subject</label>
+                <select id="c7tSubj">
+                  <option value="Maths">Maths</option>
+                  <option value="Science">Science</option>
+                  <option value="Geography">Geography</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div><label class="field-label">Evaluation</label>
+                <select id="c7tSum">
+                  <option value="Weekly Test">Weekly Test</option>
+                  <option value="1st Summative">1st Summative</option>
+                  <option value="2nd Summative">2nd Summative</option>
+                  <option value="3rd Summative">3rd Summative</option>
+                </select>
+              </div>
+              <div><label class="field-label">Max Marks</label><input type="number" id="c7tMax" value="20" /></div>
+              <div><label class="field-label">Marks Scored</label><input type="number" id="c7tScore" placeholder="e.g., 16" /></div>
+            </div>
+            <button class="btn btn-teal mt-12" onclick="addC7Test()">+ Log Test Score</button>
+
+            <div class="table-wrap mt-16">
+              <table>
+                <thead><tr><th>Test</th><th>Subject</th><th>Score</th><th></th></tr></thead>
+                <tbody>
+                  ${c7.tests.length === 0 ? `<tr><td colspan="4" class="empty-state">No Class 7 tests logged yet.</td></tr>` : c7.tests.slice().reverse().map(t => `
+                    <tr>
+                      <td><strong>${escapeHtml(t.name)}</strong><div class="card-sub">${escapeHtml(t.date || "")} • ${escapeHtml(t.summative)}</div></td>
+                      <td><span class="badge badge-teal">${escapeHtml(t.subject)}</span></td>
+                      <td><strong>${t.score}/${t.max}</strong> (${Math.round((t.score/t.max)*100)}%)</td>
+                      <td><button class="btn btn-sm btn-danger" onclick="deleteC7Test('${t.id}')">×</button></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScoreSvgC7() {
+      const tests = state.c7.tests;
+      if (tests.length === 0) return `<div class="empty-state">Log a Class 7 test below to track progress over the year.</div>`;
+      const W = 680, H = 180, padL = 36, padR = 20, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const n = tests.length;
+      const xAt = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+      const yAt = pct => padT + plotH - (Math.max(0, Math.min(100, pct)) / 100) * plotH;
+      const pts = tests.map((t, i) => `${xAt(i)},${yAt((t.score / t.max) * 100)}`).join(" ");
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; max-height:210px;">
+          ${[0, 25, 50, 75, 100].map(v => `
+            <line x1="${padL}" y1="${yAt(v)}" x2="${W - padR}" y2="${yAt(v)}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+            <text x="6" y="${yAt(v) + 4}" font-size="10" fill="#64748b">${v}%</text>
+          `).join("")}
+          ${n > 1 ? `<polyline fill="none" stroke="#0d9488" stroke-width="2.5" points="${pts}" />` : ""}
+          ${tests.map((t, i) => `
+            <circle cx="${xAt(i)}" cy="${yAt((t.score / t.max) * 100)}" r="4.5" fill="#0d9488" />
+            <text x="${xAt(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#64748b">${escapeHtml(t.name.slice(0, 10))}</text>
+          `).join("")}
+        </svg>
+      `;
+    }
+
+    function addC7Session() {
+      const date = document.getElementById("c7sDate").value;
+      const slot = document.getElementById("c7sSlot").value;
+      const hw = document.getElementById("c7sHw").value;
+      const note = document.getElementById("c7sNote").value.trim();
+      const subjects = Array.from(document.querySelectorAll(".c7sSubj:checked")).map(el => el.value);
+      state.c7.sessions.push({ id: "c7s_" + Date.now(), date, slot, hw, note, subjects: subjects.length ? subjects : ["Maths"] });
+      saveState(); renderApp();
+    }
+    function deleteC7Session(id) { state.c7.sessions = state.c7.sessions.filter(x => x.id !== id); saveState(); renderApp(); }
+
+    function addC7Test() {
+      const name = document.getElementById("c7tName").value.trim();
+      const date = document.getElementById("c7tDate").value;
+      const subject = document.getElementById("c7tSubj").value;
+      const summative = document.getElementById("c7tSum").value;
+      const max = Number(document.getElementById("c7tMax").value);
+      const score = Number(document.getElementById("c7tScore").value);
+      if (!name || !max) return alert("Enter test name and max marks.");
+      state.c7.tests.push({ id: "c7t_" + Date.now(), name, date, subject, summative, max, score });
+      saveState(); renderApp();
+    }
+    function deleteC7Test(id) { state.c7.tests = state.c7.tests.filter(x => x.id !== id); saveState(); renderApp(); }
+
+    function renderC7Classroom() {
+      const phases = classPhasesC7[ui.classModeC7];
+      return `
+        <div class="grid grid-2 mb-12">
+          <div class="card">
+            <div class="space-between mb-12">
+              <div>
+                <div class="card-title">120-Min (2-Hour) Class 7 Pacing Timer</div>
+                <div class="card-sub">3 Days/Week × 2 Hours Each</div>
+              </div>
+              <div class="flex-row">
+                <button class="pill ${ui.classModeC7 === 'day1' ? 'active' : ''}" onclick="setClassModeC7('day1')">Day 1 (Maths)</button>
+                <button class="pill ${ui.classModeC7 === 'day2' ? 'active' : ''}" onclick="setClassModeC7('day2')">Day 2 (Sci+Math)</button>
+                <button class="pill ${ui.classModeC7 === 'day3' ? 'active' : ''}" onclick="setClassModeC7('day3')">Day 3 (Geo+Test)</button>
+              </div>
+            </div>
+            <div class="timer-display" id="liveDisplayC7">${fmtTime(liveTimerC7.seconds)}</div>
+            <div class="flex-row mb-12">
+              <button class="btn btn-teal" onclick="toggleLiveTimerC7()">${liveTimerC7.running ? "Pause" : "Start"}</button>
+              <button class="btn" onclick="prevPhaseC7()">← Prev</button>
+              <button class="btn" onclick="nextPhaseC7()">Next →</button>
+              <button class="btn" onclick="resetLivePhaseC7()">Reset Phase</button>
+            </div>
+            ${phases.map((p, i) => `
+              <div class="phase-chip ${i === liveTimerC7.phaseIdx ? 'active' : ''}">
+                <span>${i + 1}. ${escapeHtml(p.name)}</span>
+                <span>${p.mins} min</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title mb-12">Class 7 Doubt Parking Lot</div>
+            <div class="card-sub mb-12">Jot down school homework doubts or tricky questions to prepare for next class.</div>
+            <div class="grid grid-2" style="gap:8px; margin-bottom:8px;">
+              <select id="c7ParkSubj">
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="Geography">Geography</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="text" id="c7ParkInput" placeholder="e.g., Ganit Prabha Ch 4 Q7" />
+            </div>
+            <button class="btn btn-teal btn-sm mb-12" onclick="addC7Parking()">+ Park Doubt</button>
+            ${state.c7.parkingLot.length === 0 ? `<div class="card-sub">No doubts parked right now.</div>` : state.c7.parkingLot.map(p => `
+              <div class="phase-chip" style="background:${p.resolved ? 'var(--green-soft)' : 'var(--surface-2)'}">
+                <span style="${p.resolved ? 'text-decoration:line-through; color:var(--muted)' : ''}">
+                  <strong>${escapeHtml(p.subject)}:</strong> ${escapeHtml(p.question)}
+                </span>
+                <div class="flex-row">
+                  <button class="btn btn-sm" onclick="toggleC7Parking('${p.id}')">${p.resolved ? "Reopen" : "Cleared ✓"}</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteC7Parking('${p.id}')">×</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function setClassModeC7(mode) {
+      clearInterval(liveTimerC7.interval);
+      ui.classModeC7 = mode;
+      liveTimerC7.running = false;
+      liveTimerC7.phaseIdx = 0;
+      liveTimerC7.seconds = classPhasesC7[mode][0].mins * 60;
+      renderApp();
+    }
+    function toggleLiveTimerC7() {
+      if (liveTimerC7.running) { clearInterval(liveTimerC7.interval); liveTimerC7.running = false; }
+      else {
+        liveTimerC7.running = true;
+        liveTimerC7.interval = setInterval(() => {
+          if (liveTimerC7.seconds > 0) {
+            liveTimerC7.seconds--;
+            const d = document.getElementById("liveDisplayC7");
+            if (d) d.textContent = fmtTime(liveTimerC7.seconds);
+          } else { clearInterval(liveTimerC7.interval); liveTimerC7.running = false; }
+        }, 1000);
+      }
+      renderApp();
+    }
+    function prevPhaseC7() {
+      if (liveTimerC7.phaseIdx > 0) {
+        clearInterval(liveTimerC7.interval); liveTimerC7.running = false;
+        liveTimerC7.phaseIdx--; liveTimerC7.seconds = classPhasesC7[ui.classModeC7][liveTimerC7.phaseIdx].mins * 60;
+        renderApp();
+      }
+    }
+    function nextPhaseC7() {
+      const list = classPhasesC7[ui.classModeC7];
+      if (liveTimerC7.phaseIdx < list.length - 1) {
+        clearInterval(liveTimerC7.interval); liveTimerC7.running = false;
+        liveTimerC7.phaseIdx++; liveTimerC7.seconds = list[liveTimerC7.phaseIdx].mins * 60;
+        renderApp();
+      }
+    }
+    function resetLivePhaseC7() {
+      clearInterval(liveTimerC7.interval); liveTimerC7.running = false;
+      liveTimerC7.seconds = classPhasesC7[ui.classModeC7][liveTimerC7.phaseIdx].mins * 60;
+      renderApp();
+    }
+
+    function addC7Parking() {
+      const subject = document.getElementById("c7ParkSubj").value;
+      const question = document.getElementById("c7ParkInput").value.trim();
+      if (!question) return;
+      state.c7.parkingLot.push({ id: "c7p_" + Date.now(), subject, question, resolved: false });
+      saveState(); renderApp();
+    }
+    function toggleC7Parking(id) {
+      const x = state.c7.parkingLot.find(p => p.id === id);
+      if (x) x.resolved = !x.resolved;
+      saveState(); renderApp();
+    }
+    function deleteC7Parking(id) { state.c7.parkingLot = state.c7.parkingLot.filter(p => p.id !== id); saveState(); renderApp(); }
+
+    function renderC7Fees() {
+      const c7 = state.c7;
+      const rate = Number(c7.logistics.feePerMonth) || 0;
+      const s7 = getC7Stats();
+      const s9 = getC9Stats();
+
+      return `
+        <div class="grid grid-3 mb-12">
+          <div class="card">
+            <div class="kpi-label">Class 7 Collected</div>
+            <div class="kpi-value" style="color:var(--teal)">₹${s7.totalCollected.toLocaleString("en-IN")}</div>
+            <div class="kpi-note">${s7.paidMonths}/12 months • ₹${rate}/mo</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Class 9 Collected</div>
+            <div class="kpi-value" style="color:var(--primary)">₹${s9.totalCollected.toLocaleString("en-IN")}</div>
+            <div class="kpi-note">${s9.paidSlots}/24 student-months</div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Combined Total Income</div>
+            <div class="kpi-value" style="color:var(--green)">₹${(s7.totalCollected + s9.totalCollected).toLocaleString("en-IN")}</div>
+            <div class="kpi-note">Expected monthly (both): ₹${(s7.monthlyExpected + s9.monthlyExpected).toLocaleString("en-IN")}/mo</div>
+          </div>
+        </div>
+
+        <div class="card mb-12">
+          <div class="card-title mb-12">Class 7 WBBSE Tuition Terms</div>
+          <div class="grid grid-3" style="gap:10px;">
+            <div><label class="field-label">Days / Week</label><input type="text" value="${escapeHtml(c7.logistics.daysPerWeek)}" onchange="updateC7Logistics('daysPerWeek', this.value)" /></div>
+            <div><label class="field-label">Class Duration</label><input type="text" value="${escapeHtml(c7.logistics.duration)}" onchange="updateC7Logistics('duration', this.value)" /></div>
+            <div><label class="field-label">Monthly Fee (₹)</label><input type="number" value="${rate}" onchange="updateC7Logistics('feePerMonth', Number(this.value))" /></div>
+            <div><label class="field-label">Mode / Location</label><input type="text" value="${escapeHtml(c7.logistics.mode)}" onchange="updateC7Logistics('mode', this.value)" /></div>
+            <div><label class="field-label">Due Date</label><input type="text" value="${escapeHtml(c7.logistics.dueDate)}" onchange="updateC7Logistics('dueDate', this.value)" /></div>
+            <div><label class="field-label">Board / Medium</label><input type="text" value="${escapeHtml(c7.logistics.board)}" onchange="updateC7Logistics('board', this.value)" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Class 7 Fee Tracker (Jan 2027 – Dec 2027)</div>
+              <div class="card-sub">Matches WBBSE January–December academic session</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Month</th><th>${escapeHtml(c7.student.name)} (₹${rate})</th><th>Amount</th></tr></thead>
+              <tbody>
+                ${C7_FEE_MONTHS.map(m => {
+                  const paid = !!c7.fees[m];
+                  return `
+                    <tr>
+                      <td><strong>${m}</strong></td>
+                      <td><button class="fee-btn ${paid ? 'fee-paid' : 'fee-unpaid'}" onclick="toggleC7Fee('${m}')">${paid ? 'Paid ✓' : 'Unpaid'}</button></td>
+                      <td><strong>₹${(paid ? rate : 0).toLocaleString("en-IN")}</strong></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateC7Logistics(field, val) { state.c7.logistics[field] = val; saveState(); renderApp(); }
+    function toggleC7Fee(month) { state.c7.fees[month] = !state.c7.fees[month]; saveState(); renderApp(); }
+
+    // ==================== BACKUP, RESET & MAIN RENDER ====================
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tutor-os-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = Object.assign(createDefaultState(), parsed);
+          if (!state.c7) state.c7 = createDefaultC7();
+          saveState();
+          renderApp();
+          alert("Backup imported successfully!");
+        } catch (err) {
+          alert("Invalid JSON backup file.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    function resetAllData() {
+      if (!confirm("Reset all saved progress, scores, and fee records for BOTH batches?")) return;
+      state = createDefaultState();
+      saveState();
+      renderApp();
+    }
+
+    function renderApp() {
+      const main = document.getElementById("appMain");
+      if (ui.batch === "c9") {
+        if (ui.tabC9 === "dashboard") main.innerHTML = renderDashboard();
+        else if (ui.tabC9 === "prep") main.innerHTML = renderPrep();
+        else if (ui.tabC9 === "calendar") main.innerHTML = renderCalendar();
+        else if (ui.tabC9 === "diagnostic") main.innerHTML = renderDiagnostic();
+        else if (ui.tabC9 === "students") main.innerHTML = renderStudents();
+        else if (ui.tabC9 === "classroom") main.innerHTML = renderClassroomC9();
+        else if (ui.tabC9 === "logistics") main.innerHTML = renderLogisticsC9();
+      } else {
+        if (ui.tabC7 === "c7_overview") main.innerHTML = renderC7Overview();
+        else if (ui.tabC7 === "c7_syllabus") main.innerHTML = renderC7Syllabus();
+        else if (ui.tabC7 === "c7_sessions") main.innerHTML = renderC7Sessions();
+        else if (ui.tabC7 === "c7_classroom") main.innerHTML = renderC7Classroom();
+        else if (ui.tabC7 === "c7_fees") main.innerHTML = renderC7Fees();
+      }
+    }
+
+    // Boot
+    renderTabs();
+    renderApp();
+
+    // PWA Install & Service Worker
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.style.display = "none";
+    }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
