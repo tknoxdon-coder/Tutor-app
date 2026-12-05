@@ -10,26 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       THEME SYSTEM — LIGHT & DARK MODE CSS CUSTOM PROPERTIES
+       THEME SYSTEM — LIGHT & DARK MODE CSS VARIABLES
        ===================================================================== */
     :root {
       color-scheme: light;
-
       --bg: #f8fafc;
       --surface: #ffffff;
-      --surface-elevated: #f1f5f9;
+      --surface-elev: #f1f5f9;
       --surface-hover: #e2e8f0;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
 
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --text-main: #0f172a;
+      --text-sec: #475569;
       --text-muted: #64748b;
 
-      --header-bg: rgba(255, 255, 255, 0.94);
+      --header-bg: rgba(255, 255, 255, 0.92);
       --modal-backdrop: rgba(15, 23, 42, 0.5);
-      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-modal: 0 20px 40px rgba(15, 23, 42, 0.18);
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-modal: 0 20px 44px rgba(15, 23, 42, 0.16);
 
       /* Dynamic Batch Accent (Default: Class 9 CBSE Indigo) */
       --accent: #4f46e5;
@@ -52,11 +51,6 @@
       --rose-border: #fecdd3;
       --rose-text: #be123c;
 
-      /* Theme Toggle Pill Tokens */
-      --toggle-bg: #0f172a;
-      --toggle-text: #f8fafc;
-      --toggle-border: #334155;
-
       /* SVG Chart Tokens */
       --chart-grid: #e2e8f0;
       --chart-label: #64748b;
@@ -70,31 +64,28 @@
 
     html[data-theme="dark"] {
       color-scheme: dark;
-
       --bg: #0b1120;
       --surface: #111827;
-      --surface-elevated: #1e293b;
+      --surface-elev: #1e293b;
       --surface-hover: #283548;
       --border: #334155;
       --border-strong: #475569;
 
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
+      --text-main: #f8fafc;
+      --text-sec: #94a3b8;
       --text-muted: #94a3b8;
 
-      --header-bg: rgba(11, 17, 32, 0.94);
+      --header-bg: rgba(11, 17, 32, 0.92);
       --modal-backdrop: rgba(2, 6, 23, 0.78);
       --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.35);
       --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.65);
 
-      /* Dynamic Batch Accent (Dark Indigo default, updated by JS) */
       --accent: #6366f1;
       --accent-hover: #818cf8;
       --accent-soft: rgba(99, 102, 241, 0.18);
       --accent-border: rgba(129, 140, 248, 0.45);
       --accent-text: #a5b4fc;
 
-      /* Semantic Status Tokens (Dark) */
       --emerald-bg: rgba(16, 185, 129, 0.16);
       --emerald-border: rgba(52, 211, 153, 0.38);
       --emerald-text: #34d399;
@@ -108,12 +99,6 @@
       --rose-border: rgba(251, 113, 133, 0.4);
       --rose-text: #fb7185;
 
-      /* Theme Toggle Pill Tokens (High-visibility Light Pill in Dark Mode) */
-      --toggle-bg: #f8fafc;
-      --toggle-text: #0f172a;
-      --toggle-border: #cbd5e1;
-
-      /* SVG Chart Tokens (Dark) */
       --chart-grid: #334155;
       --chart-label: #94a3b8;
       --chart-target: #34d399;
@@ -124,15 +109,12 @@
       --tooltip-sub: #cbd5e1;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      color: var(--text-primary);
+      color: var(--text-main);
       margin: 0;
       min-height: 100vh;
       overflow-x: hidden;
@@ -140,14 +122,12 @@
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* Core Theme Utility Classes */
-    .bg-app { background-color: var(--bg); }
     .bg-surface { background-color: var(--surface); }
-    .bg-elevated { background-color: var(--surface-elevated); }
+    .bg-elev { background-color: var(--surface-elev); }
     .bg-header { background-color: var(--header-bg); }
     .border-theme { border-color: var(--border); }
-    .text-main { color: var(--text-primary); }
-    .text-sec { color: var(--text-secondary); }
+    .text-main { color: var(--text-main); }
+    .text-sec { color: var(--text-sec); }
     .text-muted { color: var(--text-muted); }
     .shadow-card { box-shadow: var(--shadow-card); }
     .shadow-modal { box-shadow: var(--shadow-modal); }
@@ -163,19 +143,10 @@
     .badge-amber-strong { color: var(--amber-strong); }
     .badge-rose { background-color: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-text); }
 
-    .theme-toggle-pill {
-      background-color: var(--toggle-bg);
-      color: var(--toggle-text);
-      border: 1px solid var(--toggle-border);
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-    .theme-toggle-pill:hover { opacity: 0.92; }
-    .theme-toggle-pill:active { transform: scale(0.96); }
-
     .btn-neutral {
-      background-color: var(--surface-elevated);
+      background-color: var(--surface-elev);
       border: 1px solid var(--border);
-      color: var(--text-primary);
+      color: var(--text-main);
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
     .btn-neutral:hover {
@@ -184,9 +155,9 @@
     }
 
     .input-theme {
-      background-color: var(--surface-elevated);
+      background-color: var(--surface-elev);
       border: 1px solid var(--border);
-      color: var(--text-primary);
+      color: var(--text-main);
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .input-theme::placeholder { color: var(--text-muted); opacity: 0.8; }
@@ -232,9 +203,7 @@
       backdrop-filter: blur(4px);
     }
 
-    .divider-theme > * + * {
-      border-top: 1px solid var(--border);
-    }
+    .divider-theme > * + * { border-top: 1px solid var(--border); }
 
     #chartTooltip {
       background-color: var(--tooltip-bg);
@@ -262,93 +231,85 @@
 <body class="pb-24 sm:pb-12">
 
   <!-- =====================================================================
-       STICKY MOBILE-FIRST 3-ROW HEADER
+       COMPACT, CALM TOP BAR
        ===================================================================== -->
   <header class="sticky top-0 z-40 bg-header backdrop-blur-md border-b border-theme">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 pt-3 pb-2.5 space-y-2.5">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
 
-      <!-- ROW 1: Tutor OS Title + Unmistakable High-Visibility Dark/Light Toggle -->
-      <div class="flex items-center justify-between gap-2">
+      <!-- Top Row: Brand + Batch Switcher + Quick Actions + Dark Mode Toggle -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl accent-bg font-extrabold text-xs flex items-center justify-center shrink-0 shadow-sm">
             OS
           </div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-main truncate">Tutor OS</h1>
+          <span class="text-sm sm:text-base font-extrabold tracking-tight text-main hidden xs:inline sm:inline">Tutor OS</span>
+          <div id="batchSwitcher" class="inline-flex p-0.5 rounded-xl bg-elev border border-theme"></div>
         </div>
 
-        <button id="themeToggleBtn" type="button" aria-label="Toggle Dark or Light Mode" class="theme-toggle-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer shrink-0 shadow-sm">
-          <span>🌙 Dark</span>
-        </button>
+        <div class="flex items-center gap-1.5 ml-auto">
+          <button id="openWrapUpBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold accent-bg shadow-sm active:scale-[0.97] transition-all cursor-pointer">
+            <span>⚡</span>
+            <span>Wrap Up</span>
+          </button>
+          <button id="pinDoubtBtn" type="button" title="Pin a Mid-Class Doubt" class="btn-neutral inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
+            <span>📌</span>
+            <span class="hidden md:inline">Doubt</span>
+          </button>
+          <button id="miniTimerToggleBtn" type="button" title="Toggle Mini Timer" class="btn-neutral inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
+            <span>⏱</span>
+            <span id="timerHeaderBadge" class="hidden font-mono text-[11px] font-extrabold accent-text"></span>
+          </button>
+          <button id="themeToggleBtn" type="button" aria-label="Toggle Light or Dark Mode" class="btn-neutral w-8 h-8 rounded-xl flex items-center justify-center text-sm cursor-pointer shrink-0">
+            🌙
+          </button>
+        </div>
       </div>
 
-      <!-- ROW 2: Batch Switcher + Clickable Exam Countdown Badge -->
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div id="batchSwitcher" class="inline-flex p-1 rounded-xl bg-elevated border border-theme"></div>
+      <!-- Second Compact Row: Exam Countdown Badge + Desktop Tabs -->
+      <div class="flex items-center justify-between gap-2 pt-0.5">
+        <nav id="desktopTabs" class="hidden sm:flex items-center gap-1 -mb-2.5"></nav>
 
-        <button id="examCountdownBtn" type="button" title="Edit exam name and start date" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border accent-border accent-soft accent-text hover:opacity-90 transition-opacity cursor-pointer">
+        <button id="examCountdownBtn" type="button" title="Edit Exam Name & Start Date" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border accent-border accent-soft accent-text hover:opacity-90 transition-opacity cursor-pointer ml-auto">
           <span>📅</span>
           <span id="examCountdownLabel">Set Exam Date</span>
         </button>
       </div>
 
-      <!-- ROW 3: Compact Action Bar (Wrap Up, Pin Doubt, Mini Timer) -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="openWrapUpBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold accent-bg shadow-sm active:scale-[0.98] transition-all cursor-pointer">
-          <span>⚡</span>
-          <span>Wrap Up Class</span>
-        </button>
-
-        <button id="pinDoubtBtn" type="button" class="btn-neutral inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
-          <span>📌</span>
-          <span>Pin Doubt</span>
-        </button>
-
-        <button id="miniTimerToggleBtn" type="button" class="btn-neutral inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer">
-          <span>⏱</span>
-          <span>Timer</span>
-          <span id="timerHeaderBadge" class="hidden font-mono text-xs font-extrabold accent-text ml-0.5"></span>
-        </button>
-      </div>
-
-      <!-- COLLAPSIBLE COMPACT MINI TIMER BAR -->
-      <div id="miniTimerBar" class="hidden p-3 rounded-2xl bg-surface border border-theme shadow-card">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <span id="timerDisplay" class="text-2xl font-extrabold font-mono text-main tracking-tight">60:00</span>
-            <div class="flex flex-wrap items-center gap-1">
-              <button type="button" data-timer-min="80" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">80m</button>
-              <button type="button" data-timer-min="60" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">60m</button>
-              <button type="button" data-timer-min="25" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">25m</button>
+      <!-- Collapsible Compact Mini Timer Bar -->
+      <div id="miniTimerBar" class="hidden p-2.5 rounded-xl bg-surface border border-theme shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="timerDisplay" class="text-xl font-extrabold font-mono text-main">60:00</span>
+            <div class="flex items-center gap-1">
               <button type="button" data-timer-min="10" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">10m</button>
-              <button type="button" data-timer-min="5" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">5m</button>
+              <button type="button" data-timer-min="45" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">45m</button>
+              <button type="button" data-timer-min="60" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">60m</button>
+              <button type="button" data-timer-min="80" class="btn-neutral px-2 py-1 rounded-lg text-[11px] font-bold cursor-pointer">80m</button>
             </div>
           </div>
-
           <div class="flex items-center gap-1.5">
-            <button id="timerStartPauseBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold accent-bg cursor-pointer">Start</button>
-            <button id="timerResetBtn" type="button" class="btn-neutral px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">Reset</button>
-            <button id="timerBellTestBtn" type="button" title="Test gentle bell chime" class="btn-neutral px-2.5 py-1.5 rounded-xl text-xs cursor-pointer">🔔</button>
-            <button id="timerCloseBtn" type="button" title="Hide timer bar" class="btn-neutral px-2.5 py-1.5 rounded-xl text-xs cursor-pointer">✕</button>
+            <button id="timerStartPauseBtn" type="button" class="px-3 py-1 rounded-lg text-xs font-bold accent-bg cursor-pointer">Start</button>
+            <button id="timerResetBtn" type="button" class="btn-neutral px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">Reset</button>
+            <button id="timerBellTestBtn" type="button" title="Test gentle chime" class="btn-neutral px-2 py-1 rounded-lg text-xs cursor-pointer">🔔</button>
+            <button id="timerCloseBtn" type="button" title="Close timer" class="btn-neutral px-2 py-1 rounded-lg text-xs cursor-pointer">✕</button>
           </div>
         </div>
       </div>
 
-      <!-- DESKTOP 3-TAB NAVIGATION -->
-      <nav id="desktopTabs" class="hidden sm:flex items-center gap-1 pt-1 -mb-2.5"></nav>
     </div>
   </header>
 
   <!-- =====================================================================
        MAIN CONTENT VIEWPORT
        ===================================================================== -->
-  <main id="appMain" class="max-w-5xl mx-auto px-3 sm:px-4 pt-5"></main>
+  <main id="appMain" class="max-w-5xl mx-auto px-3 sm:px-4 pt-4"></main>
 
   <!-- =====================================================================
        FOOTER — 1-CLICK BACKUP, RESTORE & RESET
        ===================================================================== -->
   <footer class="max-w-5xl mx-auto px-4 mt-12 pt-5 border-t border-theme">
     <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
-      <span>Tutor OS · Saved locally in your browser</span>
+      <span>Tutor OS · Stored locally on this device</span>
       <div class="flex flex-wrap items-center gap-3">
         <button id="exportBackupBtn" type="button" class="font-semibold text-main hover:underline cursor-pointer">💾 Export Backup (.json)</button>
         <span>·</span>
@@ -385,9 +346,9 @@
       'use strict';
 
       /* =====================================================================
-         CONSTANTS & THEME CONFIGURATION
+         CONSTANTS & THEME SETUP
          ===================================================================== */
-      const STORAGE_KEY = 'tutor_os_data_v6';
+      const STORAGE_KEY = 'tutor_os_full_syllabus_v1';
       const THEME_KEY = 'tutor_os_theme';
 
       const TABS = [
@@ -475,29 +436,26 @@
       }
 
       /* =====================================================================
-         DARK / LIGHT MODE PERSISTENCE & INSTANT APPLICATION
+         DARK / LIGHT MODE PERSISTENCE
          ===================================================================== */
       function loadSavedTheme() {
         try {
           const saved = localStorage.getItem(THEME_KEY);
           if (saved === 'dark' || saved === 'light') return saved;
         } catch (err) {}
-        return 'light';
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
 
       let currentTheme = loadSavedTheme();
 
       function applyThemeAndAccent() {
         document.documentElement.setAttribute('data-theme', currentTheme);
-
-        // Update high-visibility toggle pill text
         const btn = document.getElementById('themeToggleBtn');
         if (btn) {
-          btn.innerHTML = currentTheme === 'dark' ? '<span>☀️ Light</span>' : '<span>🌙 Dark</span>';
+          btn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
           btn.title = currentTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode';
         }
 
-        // Apply active batch accent (Indigo for Class 9 CBSE, Emerald for Class 7 WBBSE)
         const batch = getActiveBatch();
         const palette = BATCH_ACCENTS[currentTheme] || BATCH_ACCENTS.light;
         const colors = palette[batch.id] || palette.batch_c9;
@@ -538,13 +496,18 @@
       }
 
       /* =====================================================================
-         DEFAULT REALISTIC SAMPLE DATA
+         COMPLETE, UNCUT SYLLABUS DATA BUILDER
          ===================================================================== */
+      function mkCh(id, num, title, status = 'To Do', prepReady = false, traps = []) {
+        return { id, num, title, status, prepReady, traps };
+      }
+
       function buildDefaultState() {
         return {
           activeBatchId: 'batch_c9',
           activeTab: 'today',
           batches: [
+            /* ---------------- CLASS 9 CBSE (27 CHAPTERS TOTAL) ---------------- */
             {
               id: 'batch_c9',
               name: 'Class 9 CBSE',
@@ -557,22 +520,20 @@
                   name: 'Maths',
                   book: 'Ganita Manjari',
                   chapters: [
-                    {
-                      id: 'c9_m1',
-                      num: 1,
-                      title: 'Number Systems',
-                      status: 'Done',
-                      prepReady: true,
-                      traps: ['Rationalising denominator sign flip', 'Non-terminating repeating vs irrational']
-                    },
-                    {
-                      id: 'c9_m2',
-                      num: 2,
-                      title: 'Polynomials',
-                      status: 'Ongoing',
-                      prepReady: true,
-                      traps: ['Factor theorem sign mix-up when setting x - a = 0']
-                    }
+                    mkCh('c9_m1', '1', 'Orienting Yourself: The Use of Coordinates', 'Done', true, ['Quadrant sign mix-up', 'Perpendicular distance from x-axis is |y|']),
+                    mkCh('c9_m2', '2', 'Introduction to Linear Polynomials', 'Ongoing', true, ['Sign error when solving ax + b = 0']),
+                    mkCh('c9_m3', '3', 'The World of Numbers'),
+                    mkCh('c9_m4', '4', 'Exploring Algebraic Identities'),
+                    mkCh('c9_m5', '5', "I'm Up and Down, and Round and Round (Circles)"),
+                    mkCh('c9_m6', '6', 'Measuring Space: Perimeter and Area'),
+                    mkCh('c9_m7', '7', 'The Mathematics of Maybe: Introduction to Probability'),
+                    mkCh('c9_m8', '8', 'Predicting What Comes Next: Exploring Sequences and Progressions'),
+                    mkCh('c9_m9', '9', 'Propositions and their Converses'),
+                    mkCh('c9_m10', '10', 'How Quantities Combine: Understanding Data'),
+                    mkCh('c9_m11', '11', 'The World of Algorithms'),
+                    mkCh('c9_m12', '12', 'Quadrilaterals'),
+                    mkCh('c9_m13', '13', 'Two Variables, One Line'),
+                    mkCh('c9_m14', '14', 'Math of Space: Surface Area and Volume')
                   ]
                 },
                 {
@@ -580,22 +541,19 @@
                   name: 'Science',
                   book: 'Exploration',
                   chapters: [
-                    {
-                      id: 'c9_s1',
-                      num: 1,
-                      title: 'Matter in Our Surroundings',
-                      status: 'Done',
-                      prepReady: true,
-                      traps: ['Latent heat keeps temperature constant during phase change']
-                    },
-                    {
-                      id: 'c9_s2',
-                      num: 2,
-                      title: 'Motion',
-                      status: 'Ongoing',
-                      prepReady: false,
-                      traps: ['Convert km/h to m/s (× 5/18) before substituting']
-                    }
+                    mkCh('c9_s1', '1', 'Exploration: Entering the World of Secondary Science', 'Done', true, ['Underline exact NCERT keywords']),
+                    mkCh('c9_s2', '2', 'Cell: The Building Block of Life', 'Ongoing', false, ['Prokaryotic vs Eukaryotic table points']),
+                    mkCh('c9_s3', '3', 'Tissues in Action'),
+                    mkCh('c9_s4', '4', 'Describing Motion Around Us'),
+                    mkCh('c9_s5', '5', 'Exploring Mixtures and Their Separation'),
+                    mkCh('c9_s6', '6', 'How Forces Affect Motion'),
+                    mkCh('c9_s7', '7', 'Work, Energy, and Simple Machines'),
+                    mkCh('c9_s8', '8', 'Journey Inside the Atom'),
+                    mkCh('c9_s9', '9', 'Atomic Foundations of Matter'),
+                    mkCh('c9_s10', '10', 'Sound Waves: Characteristics and Applications'),
+                    mkCh('c9_s11', '11', 'Reproduction: How Life Continues'),
+                    mkCh('c9_s12', '12', 'Patterns in Life: Diversity and Classification'),
+                    mkCh('c9_s13', '13', 'Earth as a System: Energy, Matter, and Life')
                   ]
                 }
               ],
@@ -604,7 +562,7 @@
                 { id: 'stu_diya', name: 'Diya Roy', feeStatus: 'Pending', attendanceMonth: 5, hwHistory: ['Done', 'Missing', 'Missing'] }
               ],
               doubts: [
-                { id: 'dbt_c9_1', text: 'Re-explain Remainder Theorem shortcut when divisor is (2x + 1)', subject: 'Maths · Ch 2' }
+                { id: 'dbt_c9_1', text: 'Re-explain graphical zero of a linear polynomial with negative slope', subject: 'Maths · Ch 2' }
               ],
               wrapUps: [
                 {
@@ -614,20 +572,22 @@
                   subjectId: 'c9_math',
                   subjectName: 'Maths',
                   chapterId: 'c9_m2',
-                  chapterLabel: 'Ch 2: Polynomials',
+                  chapterLabel: 'Ch 2: Introduction to Linear Polynomials',
                   chapterStatus: 'Ongoing',
-                  trap: 'Factor theorem sign error when substituting x = -a instead of +a.',
-                  nextHw: 'Ganita Manjari Ch 2 Ex 2.3 Q1–Q5 + 2 algebraic identity proofs'
+                  trap: 'Sign error when moving constant term across equals sign in ax + b = 0.',
+                  nextHw: 'Ganita Manjari Ch 2 Ex 2.1 Q1–Q6 + 2 coordinate plots'
                 }
               ],
               tests: [
-                { id: 't_c9_1', studentId: 'stu_aarav', date: '2026-11-08', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Number Systems', marks: 15, maxMarks: 20 },
-                { id: 't_c9_2', studentId: 'stu_diya', date: '2026-11-08', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Number Systems', marks: 12.5, maxMarks: 20 },
-                { id: 't_c9_3', studentId: 'stu_aarav', date: '2026-11-15', subjectId: 'c9_sci', subjectName: 'Science', topic: 'Matter in Our Surroundings', marks: 16.5, maxMarks: 20 },
-                { id: 't_c9_4', studentId: 'stu_diya', date: '2026-11-22', subjectId: 'c9_sci', subjectName: 'Science', topic: 'Matter & Latent Heat', marks: 14.5, maxMarks: 20 },
-                { id: 't_c9_5', studentId: 'stu_aarav', date: '2026-11-29', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Polynomials Intro', marks: 18, maxMarks: 20 }
+                { id: 't_c9_1', studentId: 'stu_aarav', date: '2026-11-08', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Ch 1 Coordinates', marks: 15, maxMarks: 20 },
+                { id: 't_c9_2', studentId: 'stu_diya', date: '2026-11-08', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Ch 1 Coordinates', marks: 12.5, maxMarks: 20 },
+                { id: 't_c9_3', studentId: 'stu_aarav', date: '2026-11-15', subjectId: 'c9_sci', subjectName: 'Science', topic: 'Ch 1 Secondary Science', marks: 16.5, maxMarks: 20 },
+                { id: 't_c9_4', studentId: 'stu_diya', date: '2026-11-22', subjectId: 'c9_sci', subjectName: 'Science', topic: 'Ch 2 Cell Intro', marks: 14.5, maxMarks: 20 },
+                { id: 't_c9_5', studentId: 'stu_aarav', date: '2026-11-29', subjectId: 'c9_math', subjectName: 'Maths', topic: 'Ch 2 Linear Polynomials', marks: 18, maxMarks: 20 }
               ]
             },
+
+            /* ---------------- CLASS 7 WBBSE (47 CHAPTERS TOTAL) ---------------- */
             {
               id: 'batch_c7',
               name: 'Class 7 WBBSE',
@@ -640,45 +600,67 @@
                   name: 'Maths',
                   book: 'Ganit Prabha',
                   chapters: [
-                    {
-                      id: 'c7_m1',
-                      num: 1,
-                      title: 'Ratio',
-                      status: 'Done',
-                      prepReady: true,
-                      traps: ['Convert both quantities to the same unit before reducing']
-                    },
-                    {
-                      id: 'c7_m2',
-                      num: 2,
-                      title: 'Proportion',
-                      status: 'To Do',
-                      prepReady: false,
-                      traps: ['Product of extremes = Product of means']
-                    },
-                    {
-                      id: 'c7_m6',
-                      num: 6,
-                      title: 'Algebraic Processes',
-                      status: 'Ongoing',
-                      prepReady: true,
-                      traps: ['Sign flip outside brackets', 'Subtract A from B means B - A']
-                    }
+                    mkCh('c7_m1', '1', 'Revision of Previous Lessons', 'Done', true),
+                    mkCh('c7_m2', '2', 'Ratio', 'Done', true, ['Convert both quantities to same unit before reducing']),
+                    mkCh('c7_m3', '3', 'Proportion', 'Done', true),
+                    mkCh('c7_m4', '4', 'Operations on Integers (+, -, ×, ÷)', 'Done', true, ['-3 - 5 vs (-3) × (-5) sign mix-up']),
+                    mkCh('c7_m5', '5', 'Concept of Index (Exponents)', 'Done', true, ['x × x = x², not 2x']),
+                    mkCh('c7_m6', '6', 'Algebraic Processes', 'Ongoing', true, ['Sign flip outside brackets', 'Subtract A from B means B - A']),
+                    mkCh('c7_m7', '7', 'Drawing Specific Angles with Compass'),
+                    mkCh('c7_m8', '8', 'Construction of Triangles'),
+                    mkCh('c7_m9', '9', 'Concept of Congruency'),
+                    mkCh('c7_m10', '10', 'Approximation of Values'),
+                    mkCh('c7_m11', '11', 'Square Root of Fractions'),
+                    mkCh('c7_m12', '12', 'Algebraic Formulae'),
+                    mkCh('c7_m13', '13', 'Parallel Lines and Transversal'),
+                    mkCh('c7_m14', '14', 'Properties of Triangles'),
+                    mkCh('c7_m15', '15', 'Time and Distance'),
+                    mkCh('c7_m16', '16', 'Double Bar Graph'),
+                    mkCh('c7_m17', '17', 'Area of Rectangle and Square'),
+                    mkCh('c7_m18', '18', 'Symmetry'),
+                    mkCh('c7_m19', '19', 'Factorisation'),
+                    mkCh('c7_m20', '20', 'Classification of Quadrilaterals'),
+                    mkCh('c7_m21', '21', 'Construction of Quadrilaterals'),
+                    mkCh('c7_m22', '22', 'Formation of Equations and Solutions'),
+                    mkCh('c7_m23', '23', 'Fun with Maths (Mojar Onko)'),
+                    mkCh('c7_m24', '24', "Let's Check / Review (Miliye Dekhi)")
                   ]
                 },
                 {
                   id: 'c7_sci',
                   name: 'Science',
-                  book: 'Paribesh O Bigyan',
+                  book: 'Paribesh o Bigyan',
                   chapters: [
-                    {
-                      id: 'c7_s1',
-                      num: 1,
-                      title: 'Heat & Light',
-                      status: 'Ongoing',
-                      prepReady: false,
-                      traps: ['Clinical thermometer kink prevents mercury drop']
-                    }
+                    mkCh('c7_s1_1', '1.1', 'Physical Environment — Heat', 'Ongoing', false, ['Clinical thermometer kink prevents mercury drop']),
+                    mkCh('c7_s1_2', '1.2', 'Physical Environment — Light'),
+                    mkCh('c7_s1_3', '1.3', 'Physical Environment — Magnet'),
+                    mkCh('c7_s1_4', '1.4', 'Physical Environment — Electricity'),
+                    mkCh('c7_s1_5', '1.5', 'Physical Environment — Environment-Friendly Energy'),
+                    mkCh('c7_s2', '2', 'Time and Motion'),
+                    mkCh('c7_s3', '3', 'Atom, Molecule and Chemical Reaction'),
+                    mkCh('c7_s4', '4', 'Role of Substances in Environment'),
+                    mkCh('c7_s5', '5', 'Human Food'),
+                    mkCh('c7_s6', '6', 'Morphological Diversity & Functions of Living Organisms'),
+                    mkCh('c7_s7', '7', 'Crisis of Environment, Plants & Conservation'),
+                    mkCh('c7_s8', '8', 'Environment and Public Health')
+                  ]
+                },
+                {
+                  id: 'c7_geo',
+                  name: 'Geography',
+                  book: 'Amader Prithibi',
+                  chapters: [
+                    mkCh('c7_g1', '1', "Earth's Revolution", 'Ongoing', true, ['Perihelion Jan 3 vs Aphelion Jul 4', 'Neat tilted orbit box diagram']),
+                    mkCh('c7_g2', '2', "Determination of Location of a Place on Earth's Surface"),
+                    mkCh('c7_g3', '3', 'Air Pressure'),
+                    mkCh('c7_g4', '4', 'Landforms'),
+                    mkCh('c7_g5', '5', 'River'),
+                    mkCh('c7_g6', '6', 'Rock and Soil'),
+                    mkCh('c7_g7', '7', 'Water Pollution'),
+                    mkCh('c7_g8', '8', 'Soil Pollution'),
+                    mkCh('c7_g9', '9', 'Continent of Asia'),
+                    mkCh('c7_g10', '10', 'Continent of Africa'),
+                    mkCh('c7_g11', '11', 'Continent of Europe')
                   ]
                 }
               ],
@@ -703,9 +685,10 @@
                 }
               ],
               tests: [
-                { id: 't_c7_1', studentId: 'stu_ananya', date: '2026-11-10', subjectId: 'c7_math', subjectName: 'Maths', topic: 'Ch 1 Ratio', marks: 14.5, maxMarks: 20 },
-                { id: 't_c7_2', studentId: 'stu_ananya', date: '2026-11-18', subjectId: 'c7_sci', subjectName: 'Science', topic: 'Heat & Temperature', marks: 16, maxMarks: 20 },
-                { id: 't_c7_3', studentId: 'stu_ananya', date: '2026-11-26', subjectId: 'c7_math', subjectName: 'Maths', topic: 'Algebraic Processes Intro', marks: 17.5, maxMarks: 20 }
+                { id: 't_c7_1', studentId: 'stu_ananya', date: '2026-11-10', subjectId: 'c7_math', subjectName: 'Maths', topic: 'Ch 4 & 5 Integers & Index', marks: 14.5, maxMarks: 20 },
+                { id: 't_c7_2', studentId: 'stu_ananya', date: '2026-11-18', subjectId: 'c7_sci', subjectName: 'Science', topic: 'Ch 1.1 Heat', marks: 16, maxMarks: 20 },
+                { id: 't_c7_3', studentId: 'stu_ananya', date: '2026-11-24', subjectId: 'c7_geo', subjectName: 'Geography', topic: "Ch 1 Earth's Revolution", marks: 17, maxMarks: 20 },
+                { id: 't_c7_4', studentId: 'stu_ananya', date: '2026-11-30', subjectId: 'c7_math', subjectName: 'Maths', topic: 'Ch 6 Algebraic Processes', marks: 17.5, maxMarks: 20 }
               ]
             }
           ]
@@ -717,6 +700,8 @@
          ===================================================================== */
       let state = loadState();
       let syllabusSubjectFilter = 'ALL';
+      let syllabusSearch = '';
+      let syllabusFocusOnly = false; // "Ongoing / Prep Needed" filter
       let testsStudentFilter = 'ALL';
       let showLogTestForm = false;
 
@@ -843,12 +828,11 @@
         applyThemeAndAccent();
         const batch = getActiveBatch();
 
-        // Batch Switcher Pills
         const bs = document.getElementById('batchSwitcher');
         bs.innerHTML = state.batches.map(b => {
           const active = b.id === batch.id;
           return `
-            <button type="button" data-batch-id="${b.id}" class="px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            <button type="button" data-batch-id="${b.id}" class="px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
               active ? 'bg-surface text-main shadow-card' : 'text-sec hover:text-main'
             }">
               ${esc(b.name)}
@@ -860,6 +844,8 @@
           btn.onclick = () => {
             state.activeBatchId = btn.dataset.batchId;
             syllabusSubjectFilter = 'ALL';
+            syllabusSearch = '';
+            syllabusFocusOnly = false;
             testsStudentFilter = 'ALL';
             showLogTestForm = false;
             saveState();
@@ -867,7 +853,6 @@
           };
         });
 
-        // Exam Countdown Label
         const labelEl = document.getElementById('examCountdownLabel');
         if (batch.exam && batch.exam.date) {
           const days = computeDaysLeft(batch.exam.date);
@@ -879,11 +864,10 @@
           labelEl.textContent = 'Set Exam Date';
         }
 
-        // Desktop Tabs
         document.getElementById('desktopTabs').innerHTML = TABS.map(t => {
           const active = state.activeTab === t.id;
           return `
-            <button type="button" data-tab="${t.id}" class="px-4 py-2.5 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
+            <button type="button" data-tab="${t.id}" class="px-3.5 py-2 text-xs font-bold border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
               active ? 'accent-text border-current' : 'text-sec border-transparent hover:text-main'
             }">
               <span>${t.icon}</span>
@@ -892,7 +876,6 @@
           `;
         }).join('');
 
-        // Mobile Bottom Tabs
         document.getElementById('mobileTabs').innerHTML = TABS.map(t => {
           const active = state.activeTab === t.id;
           return `
@@ -939,13 +922,13 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider accent-soft accent-text">
-                    Before Class Strip
+                    Before Class
                   </span>
-                  ${latest ? `<span class="text-xs text-sec">Updated ${formatFullDate(latest.date)}</span>` : ''}
+                  ${latest ? `<span class="text-xs text-sec">Last session: ${formatFullDate(latest.date)}</span>` : ''}
                 </div>
 
-                <!-- Makeup Class Counter Pill -->
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-elevated border border-theme">
+                <!-- Makeup Due Counter -->
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-elev border border-theme">
                   <span class="text-[11px] font-bold text-sec">Makeup Due:</span>
                   <span class="text-xs font-extrabold ${makeupCount > 0 ? 'badge-amber-strong' : 'text-main'} px-1">${makeupCount}</span>
                   <button type="button" id="makeupMinusBtn" title="Decrease makeup due" class="w-6 h-6 rounded-lg bg-surface border border-theme text-xs font-bold text-main flex items-center justify-center cursor-pointer ${makeupCount === 0 ? 'opacity-40' : ''}" ${makeupCount === 0 ? 'disabled' : ''}>−</button>
@@ -955,17 +938,17 @@
 
               ${latest ? `
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <div class="p-3.5 rounded-xl bg-elevated border border-theme">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-sec mb-1">1. Last Topic Covered</div>
+                  <div class="p-3.5 rounded-xl bg-elev border border-theme">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sec mb-1">1. Last Topic</div>
                     <div class="text-xs font-bold accent-text mb-0.5">${esc(latest.subjectName)}</div>
                     <div class="text-sm font-bold text-main leading-snug">${esc(latest.chapterLabel)}</div>
                   </div>
-                  <div class="p-3.5 rounded-xl bg-elevated border border-theme">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-sec mb-1">2. Homework to Check Today</div>
+                  <div class="p-3.5 rounded-xl bg-elev border border-theme">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sec mb-1">2. Homework to Check</div>
                     <p class="text-sm font-medium text-main leading-relaxed">${esc(latest.nextHw || 'No homework logged.')}</p>
                   </div>
                   <div class="p-3.5 rounded-xl border badge-amber">
-                    <div class="text-[11px] font-bold uppercase tracking-wider mb-1">3. Trap / Mistake to Watch</div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider mb-1">3. Trap to Watch</div>
                     <p class="text-sm font-medium badge-amber-strong leading-relaxed">${esc(latest.trap || 'No trap logged last class.')}</p>
                   </div>
                 </div>
@@ -977,7 +960,7 @@
               `}
             </section>
 
-            <!-- 2. PINNED DOUBTS CARD -->
+            <!-- 2. PINNED DOUBTS -->
             <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card">
               <div class="flex items-center justify-between gap-2 mb-3">
                 <h2 class="text-sm font-extrabold text-main">📌 Pinned Doubts (${doubts.length})</h2>
@@ -986,7 +969,7 @@
               ${doubts.length ? `
                 <div class="space-y-2">
                   ${doubts.map(d => `
-                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-elevated border border-theme cursor-pointer transition-opacity hover:opacity-90">
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-elev border border-theme cursor-pointer transition-opacity hover:opacity-90">
                       <input type="checkbox" class="prep-check mt-0.5" data-resolve-doubt="${d.id}" />
                       <div class="min-w-0 flex-1">
                         <div class="text-xs sm:text-sm font-medium text-main">${esc(d.text)}</div>
@@ -1000,27 +983,26 @@
 
             <!-- 3. ONGOING CHAPTERS + MONTHLY FEES -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              <!-- Ongoing Chapters Quick Prep -->
               <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card">
                 <div class="flex items-center justify-between mb-3.5">
                   <div>
                     <h2 class="text-sm font-extrabold text-main">Ongoing Chapters</h2>
                     <p class="text-xs text-sec">1-tap prep readiness check</p>
                   </div>
-                  <button type="button" id="goSyllabusBtn" class="text-xs font-bold accent-text hover:underline cursor-pointer">Syllabus →</button>
+                  <button type="button" id="goSyllabusBtn" class="text-xs font-bold accent-text hover:underline cursor-pointer">Full Syllabus →</button>
                 </div>
 
                 ${ongoingChapters.length ? `
                   <div class="space-y-2.5">
                     ${ongoingChapters.map(item => `
-                      <div class="p-3 rounded-xl bg-elevated border border-theme flex items-center justify-between gap-3">
+                      <div class="p-3 rounded-xl bg-elev border border-theme flex items-center justify-between gap-3">
                         <div class="min-w-0">
                           <div class="text-[11px] font-bold accent-text">${esc(item.subName)} · ${esc(item.book)}</div>
-                          <div class="text-sm font-semibold text-main truncate">Ch ${item.ch.num}: ${esc(item.ch.title)}</div>
+                          <div class="text-sm font-semibold text-main truncate">Ch ${esc(item.ch.num)}: ${esc(item.ch.title)}</div>
                         </div>
                         <label class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface border border-theme cursor-pointer shrink-0 select-none">
                           <input type="checkbox" class="prep-check" data-today-prep="${item.subId}::${item.ch.id}" ${item.ch.prepReady ? 'checked' : ''} />
-                          <span class="text-xs font-bold ${item.ch.prepReady ? 'accent-text' : 'text-sec'}">My Prep Ready</span>
+                          <span class="text-xs font-bold ${item.ch.prepReady ? 'accent-text' : 'text-sec'}">Prep Ready</span>
                         </label>
                       </div>
                     `).join('')}
@@ -1028,11 +1010,10 @@
                 ` : `<p class="text-xs text-sec py-4 text-center">No chapters marked Ongoing right now.</p>`}
               </section>
 
-              <!-- Monthly Fees Minimal List (Strictly NO WhatsApp / Reminder buttons) -->
               <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card">
                 <div class="mb-3.5">
                   <h2 class="text-sm font-extrabold text-main">Monthly Fees</h2>
-                  <p class="text-xs text-sec">Single 1-tap Paid / Pending toggle</p>
+                  <p class="text-xs text-sec">1-tap Paid / Pending toggle</p>
                 </div>
 
                 ${batch.students.length ? `
@@ -1041,7 +1022,7 @@
                       const isPaid = stu.feeStatus === 'Paid';
                       const hwFlag = isConsecutiveHwMiss(stu.hwHistory);
                       return `
-                        <div class="p-3 rounded-xl bg-elevated border border-theme flex items-center justify-between gap-3">
+                        <div class="p-3 rounded-xl bg-elev border border-theme flex items-center justify-between gap-3">
                           <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
                               <span class="text-sm font-bold text-main">${esc(stu.name)}</span>
@@ -1065,7 +1046,6 @@
           </div>
         `;
 
-        // Bindings
         const emptyWrap = document.getElementById('emptyWrapBtn');
         if (emptyWrap) emptyWrap.onclick = openWrapUpModal;
 
@@ -1092,7 +1072,7 @@
           cb.onchange = () => {
             batch.doubts = (batch.doubts || []).filter(d => d.id !== cb.dataset.resolveDoubt);
             saveState();
-            toast('✓ Doubt marked resolved');
+            toast('✓ Doubt resolved');
             renderTodayTab(main, batch);
           };
         });
@@ -1122,61 +1102,96 @@
       }
 
       /* =====================================================================
-         TAB 2 — SYLLABUS
+         TAB 2 — SYLLABUS (COMPLETE UNCUT CHAPTERS + SEARCH + FOCUS FILTER)
          ===================================================================== */
       function renderSyllabusTab(main, batch) {
         if (syllabusSubjectFilter !== 'ALL' && !batch.subjects.some(s => s.id === syllabusSubjectFilter)) {
           syllabusSubjectFilter = 'ALL';
         }
 
+        // Batch-wide summary counts
+        let allTotal = 0, allDone = 0, allOngoing = 0, allPrep = 0;
+        batch.subjects.forEach(s => {
+          s.chapters.forEach(c => {
+            allTotal++;
+            if (c.status === 'Done') allDone++;
+            if (c.status === 'Ongoing') allOngoing++;
+            if (c.prepReady) allPrep++;
+          });
+        });
+        const pct = allTotal ? Math.round((allDone / allTotal) * 100) : 0;
+
+        // Filtered rows
+        const q = syllabusSearch.trim().toLowerCase();
         const rows = [];
         batch.subjects.forEach(sub => {
           if (syllabusSubjectFilter !== 'ALL' && sub.id !== syllabusSubjectFilter) return;
-          sub.chapters.forEach(ch => rows.push({ subId: sub.id, subName: sub.name, book: sub.book, ch }));
+          sub.chapters.forEach((ch, idx) => {
+            if (syllabusFocusOnly && !(ch.status === 'Ongoing' || (!ch.prepReady && ch.status !== 'Done'))) return;
+            if (q) {
+              const hay = `ch ${ch.num} ${ch.title} ${sub.name} ${sub.book} ${(ch.traps || []).join(' ')}`.toLowerCase();
+              if (!hay.includes(q)) return;
+            }
+            rows.push({ subId: sub.id, subName: sub.name, book: sub.book, ch, origIdx: idx });
+          });
         });
 
-        const total = rows.length;
-        const doneCount = rows.filter(r => r.ch.status === 'Done').length;
-        const prepCount = rows.filter(r => r.ch.prepReady).length;
-        const pct = total ? Math.round((doneCount / total) * 100) : 0;
-
-        // Auto-float Ongoing → To Do → Done
+        // Auto-float Ongoing → To Do → Done, preserving chapter order within each group
         const statusOrder = { 'Ongoing': 0, 'To Do': 1, 'Done': 2 };
         rows.sort((a, b) => {
           const ra = statusOrder[a.ch.status] ?? 1;
           const rb = statusOrder[b.ch.status] ?? 1;
           if (ra !== rb) return ra - rb;
-          return (a.ch.num || 0) - (b.ch.num || 0);
+          if (a.subId !== b.subId) return a.subId.localeCompare(b.subId);
+          return a.origIdx - b.origIdx;
         });
 
         main.innerHTML = `
           <div class="space-y-4">
-            <!-- Subject Filter Pills + Progress + Inline Add Chapter -->
-            <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
-              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-                <button type="button" data-syl-sub="ALL" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
+            <!-- Progress Summary + Subject Filter + Search + Focus Toggle -->
+            <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card space-y-3.5">
+              <!-- Progress Summary Strip -->
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-extrabold text-main">Done: ${allDone}/${allTotal} (${pct}%)</span>
+                    <span class="px-2 py-0.5 rounded-md font-bold accent-soft accent-text">Ongoing: ${allOngoing}</span>
+                  </div>
+                  <span class="font-semibold text-sec">My Prep Ready: <strong class="accent-text">${allPrep}/${allTotal}</strong></span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-elev overflow-hidden">
+                  <div class="h-full accent-bg rounded-full transition-all duration-300" style="width:${pct}%"></div>
+                </div>
+              </div>
+
+              <!-- Subject Filter Pills -->
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" data-syl-sub="ALL" class="px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
                   syllabusSubjectFilter === 'ALL' ? 'accent-bg border-transparent' : 'btn-neutral'
-                }">All</button>
+                }">All (${allTotal})</button>
                 ${batch.subjects.map(sub => {
                   const active = syllabusSubjectFilter === sub.id;
                   return `
-                    <button type="button" data-syl-sub="${sub.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
+                    <button type="button" data-syl-sub="${sub.id}" class="px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
                       active ? 'accent-bg border-transparent' : 'btn-neutral'
                     }">
-                      ${esc(sub.name)} (${esc(sub.book)})
+                      ${esc(sub.name)} · ${esc(sub.book)} (${sub.chapters.length})
                     </button>
                   `;
                 }).join('')}
               </div>
 
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-1.5">
-                  <span class="font-bold text-main">Completed: ${doneCount} / ${total} (${pct}%)</span>
-                  <span class="font-semibold text-sec">My Prep Ready: <strong class="accent-text">${prepCount} / ${total}</strong></span>
+              <!-- Search + Ongoing/Prep Needed Filter Toggle -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="relative flex-1">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted">🔍</span>
+                  <input id="sylSearchInput" type="text" value="${esc(syllabusSearch)}" placeholder="Search chapter number, title, or trap..." class="input-theme w-full pl-8 pr-3 py-2 rounded-xl text-xs" />
                 </div>
-                <div class="w-full h-2 rounded-full bg-elevated overflow-hidden">
-                  <div class="h-full accent-bg rounded-full transition-all duration-300" style="width:${pct}%"></div>
-                </div>
+                <button type="button" id="sylFocusBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold border shrink-0 cursor-pointer transition-all ${
+                  syllabusFocusOnly ? 'badge-amber' : 'btn-neutral'
+                }">
+                  ${syllabusFocusOnly ? '✓ Showing Ongoing / Prep Needed' : '🔥 Ongoing / Prep Needed'}
+                </button>
               </div>
 
               <!-- Inline + Add Chapter Form -->
@@ -1184,13 +1199,18 @@
                 <select id="acSub" class="input-theme px-3 py-2 rounded-xl text-xs font-semibold">
                   ${batch.subjects.map(s => `<option value="${s.id}" ${syllabusSubjectFilter === s.id ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
                 </select>
-                <input id="acTitle" type="text" placeholder="Chapter title (e.g., Lines and Angles)..." class="input-theme flex-1 px-3 py-2 rounded-xl text-xs" required />
+                <input id="acTitle" type="text" placeholder="Add custom chapter title..." class="input-theme flex-1 px-3 py-2 rounded-xl text-xs" required />
                 <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold accent-bg cursor-pointer shrink-0">+ Add Chapter</button>
               </form>
             </section>
 
+            <!-- Results Count -->
+            <div class="px-1 text-xs font-semibold text-sec">
+              Showing ${rows.length} of ${allTotal} chapters
+            </div>
+
             <!-- Chapter Cards -->
-            <section class="space-y-3">
+            <section class="space-y-2.5">
               ${rows.length ? rows.map(row => {
                 const st = row.ch.status;
                 const isOngoing = st === 'Ongoing';
@@ -1198,10 +1218,10 @@
                   ? 'accent-soft accent-text accent-border'
                   : (st === 'Done' ? 'badge-emerald' : 'btn-neutral');
                 return `
-                  <article class="bg-surface border ${isOngoing ? 'accent-border' : 'border-theme'} rounded-2xl p-4 shadow-card space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div class="flex items-start gap-3 min-w-0">
-                        <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-elevated border border-theme text-sec shrink-0">Ch ${row.ch.num}</span>
+                  <article class="bg-surface border ${isOngoing ? 'accent-border' : 'border-theme'} rounded-2xl p-3.5 sm:p-4 shadow-card space-y-2.5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div class="flex items-start gap-2.5 min-w-0">
+                        <span class="px-2 py-1 rounded-lg text-[11px] font-extrabold bg-elev border border-theme text-sec shrink-0">Ch ${esc(row.ch.num)}</span>
                         <div class="min-w-0">
                           <div class="flex items-center gap-2 flex-wrap">
                             <h3 class="text-sm font-bold ${st === 'Done' ? 'line-through text-sec' : 'text-main'}">${esc(row.ch.title)}</h3>
@@ -1212,7 +1232,7 @@
                       </div>
 
                       <div class="flex items-center gap-3 shrink-0">
-                        <button type="button" data-cycle-st="${row.subId}::${row.ch.id}" title="Tap to cycle: To Do → Ongoing → Done" class="px-3 py-1.5 rounded-full text-xs font-bold border transition-opacity hover:opacity-90 cursor-pointer min-w-[82px] text-center ${pillCls}">
+                        <button type="button" data-cycle-st="${row.subId}::${row.ch.id}" title="Tap to cycle: To Do → Ongoing → Done" class="px-3 py-1.5 rounded-full text-xs font-bold border transition-opacity hover:opacity-90 cursor-pointer min-w-[80px] text-center ${pillCls}">
                           ${esc(st)}
                         </button>
                         <label class="inline-flex items-center gap-2 cursor-pointer select-none">
@@ -1223,7 +1243,7 @@
                     </div>
 
                     <!-- Inline Trap Tags -->
-                    <div class="pt-2.5 border-t border-theme flex flex-wrap items-center gap-1.5">
+                    <div class="pt-2 border-t border-theme flex flex-wrap items-center gap-1.5">
                       <span class="text-[11px] font-bold text-sec mr-1">Traps:</span>
                       ${(row.ch.traps || []).map((t, idx) => `
                         <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border badge-amber">
@@ -1235,7 +1255,7 @@
                     </div>
                   </article>
                 `;
-              }).join('') : `<div class="bg-surface border border-dashed border-theme rounded-2xl p-8 text-center text-xs text-sec">No chapters found. Add one above.</div>`}
+              }).join('') : `<div class="bg-surface border border-dashed border-theme rounded-2xl p-8 text-center text-xs text-sec">No chapters match your current filter.</div>`}
             </section>
           </div>
         `;
@@ -1244,6 +1264,23 @@
         document.querySelectorAll('[data-syl-sub]').forEach(btn => {
           btn.onclick = () => { syllabusSubjectFilter = btn.dataset.sylSub; renderSyllabusTab(main, batch); };
         });
+
+        const searchInp = document.getElementById('sylSearchInput');
+        searchInp.oninput = (e) => {
+          syllabusSearch = e.target.value;
+          const pos = searchInp.selectionStart;
+          renderSyllabusTab(main, batch);
+          const refreshed = document.getElementById('sylSearchInput');
+          if (refreshed) {
+            refreshed.focus();
+            refreshed.setSelectionRange(pos, pos);
+          }
+        };
+
+        document.getElementById('sylFocusBtn').onclick = () => {
+          syllabusFocusOnly = !syllabusFocusOnly;
+          renderSyllabusTab(main, batch);
+        };
 
         document.querySelectorAll('[data-cycle-st]').forEach(btn => {
           btn.onclick = () => {
@@ -1307,8 +1344,8 @@
           const title = document.getElementById('acTitle').value.trim();
           const sub = batch.subjects.find(s => s.id === subId);
           if (!sub || !title) return;
-          const nextNum = sub.chapters.reduce((m, c) => Math.max(m, Number(c.num) || 0), 0) + 1;
-          sub.chapters.push({ id: uid('ch'), num: nextNum, title, status: 'To Do', prepReady: false, traps: [] });
+          const nextNum = String(sub.chapters.length + 1);
+          sub.chapters.push(mkCh(uid('ch'), nextNum, title));
           saveState();
           toast(`Added Ch ${nextNum}: ${title}`);
           renderSyllabusTab(main, batch);
@@ -1359,18 +1396,17 @@
 
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="button" id="toggleLogTestBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-bold accent-bg cursor-pointer">${showLogTestForm ? 'Close Form' : '+ Log 20-Mark Test'}</button>
-                  <button type="button" id="openTestBuilderBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border accent-border accent-soft accent-text hover:opacity-90 cursor-pointer">📝 20-Mark Test Builder</button>
+                  <button type="button" id="openTestBuilderBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold border accent-border accent-soft accent-text hover:opacity-90 cursor-pointer">📝 20-Mark Builder</button>
                   <button type="button" id="markingSchemeBtn" class="btn-neutral px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">❓ Marking Scheme</button>
                   <button type="button" id="addStudentBtn" class="btn-neutral px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">+ Student</button>
                 </div>
               </div>
 
-              <!-- Roster Quick Manage -->
               ${batch.students.length ? `
                 <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-theme">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-sec mr-1">Students:</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-sec mr-1">Roster:</span>
                   ${batch.students.map(stu => `
-                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-elevated border border-theme text-xs">
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-elev border border-theme text-xs">
                       <span class="font-semibold text-main">${esc(stu.name)}</span>
                       <button type="button" data-rename-stu="${stu.id}" title="Rename student" class="text-sec hover:text-main cursor-pointer">✏️</button>
                       <button type="button" data-del-stu="${stu.id}" title="Remove student" class="text-sec hover:text-rose-500 cursor-pointer">✕</button>
@@ -1379,7 +1415,6 @@
                 </div>
               ` : ''}
 
-              <!-- Collapsible Log 20-Mark Test Form -->
               ${showLogTestForm ? `
                 <form id="logTestForm" class="pt-4 border-t border-theme grid grid-cols-1 sm:grid-cols-6 gap-2.5">
                   <select id="ltStu" class="input-theme sm:col-span-2 px-3 py-2 rounded-xl text-xs font-semibold" required>
@@ -1403,15 +1438,15 @@
             <!-- 2. SCORE ANALYTICS & INTERACTIVE SVG GRAPH -->
             <section class="bg-surface border border-theme rounded-2xl p-4 sm:p-5 shadow-card space-y-4">
               <div class="grid grid-cols-3 gap-3">
-                <div class="p-3 rounded-xl bg-elevated border border-theme">
+                <div class="p-3 rounded-xl bg-elev border border-theme">
                   <div class="text-[11px] font-bold uppercase tracking-wider text-sec">Average %</div>
                   <div class="text-xl sm:text-2xl font-extrabold text-main mt-0.5">${avgPct !== null ? avgPct + '%' : '—'}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-elevated border border-theme">
+                <div class="p-3 rounded-xl bg-elev border border-theme">
                   <div class="text-[11px] font-bold uppercase tracking-wider text-sec">Best Score</div>
                   <div class="text-xl sm:text-2xl font-extrabold accent-text mt-0.5">${maxPct !== null ? maxPct + '%' : '—'}</div>
                 </div>
-                <div class="p-3 rounded-xl bg-elevated border border-theme">
+                <div class="p-3 rounded-xl bg-elev border border-theme">
                   <div class="text-[11px] font-bold uppercase tracking-wider text-sec">Tests Logged</div>
                   <div class="text-xl sm:text-2xl font-extrabold text-main mt-0.5">${totalTests}</div>
                 </div>
@@ -1423,7 +1458,7 @@
                   ${buildTrendSvg(filteredTests, batch)}
                 </div>
 
-                <div class="lg:col-span-4 flex flex-col justify-between p-4 rounded-xl bg-elevated border border-theme">
+                <div class="lg:col-span-4 flex flex-col justify-between p-4 rounded-xl bg-elev border border-theme">
                   <div>
                     <div class="text-xs font-bold text-main mb-3">Subject Performance</div>
                     <div class="space-y-3.5">
@@ -1458,7 +1493,7 @@
                 <div class="overflow-x-auto">
                   <table class="w-full text-left border-collapse">
                     <thead>
-                      <tr class="bg-elevated text-[11px] font-bold uppercase tracking-wider text-sec border-b border-theme">
+                      <tr class="bg-elev text-[11px] font-bold uppercase tracking-wider text-sec border-b border-theme">
                         <th class="py-2.5 px-4">Date</th>
                         <th class="py-2.5 px-4">Student</th>
                         <th class="py-2.5 px-4">Subject</th>
@@ -1497,7 +1532,6 @@
           </div>
         `;
 
-        // Bindings
         document.querySelectorAll('[data-stu-filter]').forEach(btn => {
           btn.onclick = () => { testsStudentFilter = btn.dataset.stuFilter; renderTestsTab(main, batch); };
         });
@@ -1669,7 +1703,7 @@
         if (e.target.id === 'modalBackdrop') closeModal();
       };
 
-      // 1. ⚡ WRAP UP CLASS MODAL (30-SECOND POST-CLASS CHECKOUT)
+      // 1. ⚡ WRAP UP CLASS MODAL
       function openWrapUpModal() {
         const batch = getActiveBatch();
         const allCh = [];
@@ -1692,18 +1726,16 @@
           </div>
 
           <form id="wrapUpForm" class="space-y-4">
-            <!-- Regular vs Makeup Class Toggle -->
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-elevated border border-theme">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-elev border border-theme">
               <button type="button" id="wuRegBtn" class="py-1.5 rounded-lg text-xs font-bold bg-surface text-main shadow-card cursor-pointer">Regular Class</button>
               <button type="button" id="wuMakeupBtn" class="py-1.5 rounded-lg text-xs font-bold text-sec cursor-pointer">Makeup Class (−1 due)</button>
             </div>
 
-            <!-- Per-student Attendance & Homework Audit -->
             <div>
-              <label class="block text-xs font-bold text-sec mb-1.5">Attendance &amp; Today's Homework</label>
+              <label class="block text-xs font-bold text-sec mb-1.5">Attendance &amp; Homework</label>
               <div class="space-y-2">
                 ${batch.students.map(stu => `
-                  <div class="p-3 rounded-xl bg-elevated border border-theme space-y-2">
+                  <div class="p-3 rounded-xl bg-elev border border-theme space-y-2">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-xs sm:text-sm font-bold text-main">${esc(stu.name)}</span>
                       <div class="inline-flex rounded-lg border border-theme bg-surface overflow-hidden">
@@ -1721,22 +1753,21 @@
               </div>
             </div>
 
-            <!-- Chapter Selector & Status Pills -->
             <div class="space-y-2.5">
               <div>
-                <label class="block text-xs font-bold text-sec mb-1">Topic / Chapter Covered</label>
+                <label class="block text-xs font-bold text-sec mb-1">Subject &amp; Chapter Taught</label>
                 <select id="wuChapter" class="input-theme w-full px-3 py-2 rounded-xl text-xs font-semibold">
                   ${allCh.map(item => `
                     <option value="${item.subId}::${item.ch.id}" ${defCh && defCh.ch.id === item.ch.id ? 'selected' : ''}>
-                      ${esc(item.subName)} — Ch ${item.ch.num}: ${esc(item.ch.title)}
+                      ${esc(item.subName)} — Ch ${esc(item.ch.num)}: ${esc(item.ch.title)}
                     </option>
                   `).join('')}
                 </select>
               </div>
               <div>
                 <label class="block text-xs font-bold text-sec mb-1">Chapter Status</label>
-                <div class="grid grid-cols-3 gap-1.5">
-                  ${['To Do', 'Ongoing', 'Done'].map(st => `
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${['Ongoing', 'Done'].map(st => `
                     <button type="button" data-wu-st="${st}" class="py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${
                       chStatus === st ? 'accent-soft accent-text accent-border' : 'btn-neutral'
                     }">${st}</button>
@@ -1745,13 +1776,11 @@
               </div>
             </div>
 
-            <!-- Optional Trap Tag -->
             <div>
-              <label class="block text-xs font-bold text-sec mb-1">Add Trap Tag (Optional)</label>
+              <label class="block text-xs font-bold text-sec mb-1">Optional Trap Tag (Saved to Chapter)</label>
               <input id="wuTrap" type="text" placeholder="e.g., Flipped sign wrong outside brackets" class="input-theme w-full px-3 py-2 rounded-xl text-xs sm:text-sm" />
             </div>
 
-            <!-- Next Class Homework -->
             <div>
               <label class="block text-xs font-bold text-sec mb-1">Next Class Homework *</label>
               <input id="wuHw" type="text" placeholder="e.g., Ex 6.2 Q1–Q6" class="input-theme w-full px-3 py-2 rounded-xl text-xs sm:text-sm" required />
@@ -1886,7 +1915,7 @@
           </div>
           <form id="pinDoubtForm" class="space-y-3">
             <div>
-              <label class="block text-xs font-bold text-sec mb-1">Doubt / Reminder *</label>
+              <label class="block text-xs font-bold text-sec mb-1">Doubt / Note *</label>
               <input id="pdText" type="text" placeholder="e.g., Recheck Koshe Dekhi 6.2 Q8 sign flip" class="input-theme w-full px-3 py-2 rounded-xl text-sm" required />
             </div>
             <div>
@@ -2070,22 +2099,22 @@
                 <select id="tbChapter" class="input-theme flex-1 px-3 py-2 rounded-xl text-xs font-semibold">
                   ${allCh.map(item => `
                     <option value="${item.subId}::${item.ch.id}" ${selectedVal === `${item.subId}::${item.ch.id}` ? 'selected' : ''}>
-                      ${esc(item.subName)} — Ch ${item.ch.num}: ${esc(item.ch.title)}
+                      ${esc(item.subName)} — Ch ${esc(item.ch.num)}: ${esc(item.ch.title)}
                     </option>
                   `).join('')}
                 </select>
                 ${isCbse ? `
-                  <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-elevated border border-theme text-xs font-semibold text-main cursor-pointer shrink-0">
+                  <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-elev border border-theme text-xs font-semibold text-main cursor-pointer shrink-0">
                     <input id="tbCaseStudy" type="checkbox" class="prep-check" ${includeCaseStudy ? 'checked' : ''} />
                     <span>4M Case Study</span>
                   </label>
                 ` : ''}
               </div>
 
-              <div id="printBlueprintArea" class="p-4 rounded-xl bg-elevated border border-theme space-y-3">
+              <div id="printBlueprintArea" class="p-4 rounded-xl bg-elev border border-theme space-y-3">
                 <div class="border-b border-theme pb-2">
                   <div class="text-xs font-extrabold uppercase tracking-wider accent-text">${esc(batch.name)} · 20-Mark Weekly Test</div>
-                  <div class="text-sm font-bold text-main mt-0.5">${sub ? esc(sub.name) : ''} — ${ch ? `Ch ${ch.num}: ${esc(ch.title)}` : ''}</div>
+                  <div class="text-sm font-bold text-main mt-0.5">${sub ? esc(sub.name) : ''} — ${ch ? `Ch ${esc(ch.num)}: ${esc(ch.title)}` : ''}</div>
                 </div>
 
                 <div>
@@ -2154,7 +2183,7 @@
               <button type="button" id="mClose" class="btn-neutral w-8 h-8 rounded-lg text-xs cursor-pointer">✕</button>
             </div>
 
-            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-elevated border border-theme mb-4">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-elev border border-theme mb-4">
               <button type="button" id="msCbse" class="py-1.5 rounded-lg text-xs font-bold cursor-pointer ${boardTab === 'CBSE' ? 'bg-surface text-main shadow-card' : 'text-sec'}">CBSE Class 9</button>
               <button type="button" id="msWbbse" class="py-1.5 rounded-lg text-xs font-bold cursor-pointer ${boardTab === 'WBBSE' ? 'bg-surface text-main shadow-card' : 'text-sec'}">WBBSE Class 7</button>
             </div>
@@ -2163,7 +2192,7 @@
               <div class="space-y-3 text-xs text-sec">
                 <table class="w-full border-collapse border border-theme">
                   <thead>
-                    <tr class="bg-elevated text-main"><th class="p-2 border border-theme text-left">Marks</th><th class="p-2 border border-theme text-left">Word Limit &amp; Value Points</th></tr>
+                    <tr class="bg-elev text-main"><th class="p-2 border border-theme text-left">Marks</th><th class="p-2 border border-theme text-left">Word Limit &amp; Value Points</th></tr>
                   </thead>
                   <tbody>
                     <tr><td class="p-2 border border-theme font-bold text-main">2M</td><td class="p-2 border border-theme">30–50 words · 2 distinct value points (or definition + example).</td></tr>
@@ -2184,7 +2213,7 @@
               <div class="space-y-3 text-xs text-sec">
                 <table class="w-full border-collapse border border-theme">
                   <thead>
-                    <tr class="bg-elevated text-main"><th class="p-2 border border-theme text-left">Marks</th><th class="p-2 border border-theme text-left">Expected Length &amp; Step Rules</th></tr>
+                    <tr class="bg-elev text-main"><th class="p-2 border border-theme text-left">Marks</th><th class="p-2 border border-theme text-left">Expected Length &amp; Step Rules</th></tr>
                   </thead>
                   <tbody>
                     <tr><td class="p-2 border border-theme font-bold text-main">2M</td><td class="p-2 border border-theme">2–4 lines · 2 clear points or definition + example.</td></tr>
@@ -2196,7 +2225,7 @@
                   <div class="font-bold mb-1">WBBSE Step-Marking Rules</div>
                   <ul class="list-disc pl-4 space-y-1 text-main">
                     <li><strong>Maths Word Problems:</strong> Show clear stepwise statements + 1-line concluding answer with units.</li>
-                    <li><strong>Science:</strong> Short crisp bullet points + labeled pencil diagrams for 3M/5M questions.</li>
+                    <li><strong>Science &amp; Geography:</strong> Short crisp bullet points + labeled pencil box diagrams for 3M/5M questions.</li>
                   </ul>
                 </div>
               </div>
@@ -2210,7 +2239,7 @@
         renderScheme();
       }
 
-      // CUSTOM CONFIRMATION MODAL (No window.confirm)
+      // CUSTOM CONFIRMATION MODAL
       function openConfirmModal(title, desc, label, onConfirm) {
         openModal(`
           <div class="flex items-center justify-between pb-3 mb-3 border-b border-theme">
@@ -2240,19 +2269,17 @@
         else if (state.activeTab === 'tests') renderTestsTab(main, batch);
       }
 
-      // High-visibility Dark / Light Mode Toggle
       document.getElementById('themeToggleBtn').onclick = () => {
         currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(THEME_KEY, currentTheme); } catch (err) {}
         renderAll();
-        toast(currentTheme === 'dark' ? '🌙 Dark Mode enabled' : '☀️ Light Mode enabled');
+        toast(currentTheme === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode');
       };
 
       document.getElementById('openWrapUpBtn').onclick = openWrapUpModal;
       document.getElementById('pinDoubtBtn').onclick = openPinDoubtModal;
       document.getElementById('examCountdownBtn').onclick = openExamModal;
 
-      // 1-Click JSON Export & Restore
       document.getElementById('exportBackupBtn').onclick = () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2289,7 +2316,7 @@
       };
 
       document.getElementById('resetDemoBtn').onclick = () => {
-        openConfirmModal('Reset Demo Data?', 'Restores the default Class 9 CBSE and Class 7 WBBSE sample data.', 'Reset Data', () => {
+        openConfirmModal('Reset Demo Data?', 'Restores the full default Class 9 CBSE and Class 7 WBBSE syllabi and sample data.', 'Reset Data', () => {
           state = buildDefaultState();
           saveState();
           toast('↺ Demo data restored');
